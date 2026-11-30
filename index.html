@@ -5,79 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dhyan Patel | Photography, Design, Social Media and SEO Portfolio | Toronto</title>
 <meta name="description" content="Dhyan Patel is a photographer and designer in Toronto working across photography, graphic design, illustration, social media, content and SEO.">
-<link rel="icon" type="image/png" href="dp-monogram.png">
+<link rel="icon" type="image/png" href="dp-avatar-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0D0D0D; --paper:#F2EDE4; --amber:#F6A623; --grey:#A89E91; --line:#d9d2c4;
-  --serif:"Fraunces",Georgia,serif; --sans:"Archivo",Helvetica,Arial,sans-serif; --mono:"IBM Plex Mono",monospace;
+  --ink:#0A0A0A; --paper:#FAF8F3; --amber:#C8A35F; --grey:#A7A7A7; --line:#e3ded2;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; --mono:"IBM Plex Mono",monospace;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(242,237,228,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(250,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:40px;height:40px;border-radius:50%}
+.brand img{height:42px;width:auto;border-radius:6px;display:block}
 .brand b{font-weight:800;letter-spacing:.14em;font-size:15px}
-.brand span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#7a7263;font-weight:400}
+.brand span{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:#A7A7A7;font-weight:400}
 nav a{text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.16em;margin-left:26px;text-transform:uppercase}
 nav a:hover{color:var(--amber)}
 .hero{padding:170px 28px 60px;max-width:1240px;margin:0 auto}
-.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:#7a7263;text-transform:uppercase}
-.hero h1{font-family:var(--serif);font-weight:650;font-size:clamp(64px,11vw,150px);line-height:.98;margin:18px 0 10px}
+.hero .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:#A7A7A7;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(64px,11vw,150px);line-height:.98;margin:18px 0 10px}
 .hero h1 em{font-style:normal;color:var(--amber)}
-.hero p{font-size:clamp(17px,2.2vw,22px);max-width:640px;line-height:1.55;color:#3d382e}
+.hero p{font-size:clamp(17px,2.2vw,22px);max-width:640px;line-height:1.55;color:#3c3b38}
 .hero .rule{height:6px;background:var(--amber);width:180px;margin:34px 0 0}
+.hero-mark{width:96px;height:auto;border-radius:10px;display:block;margin-bottom:30px}
+.hero .tagline{font-family:var(--serif);font-weight:600;font-size:clamp(19px,2.6vw,25px);letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-top:28px}
+.hero .values{font-family:var(--mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--grey);margin-top:12px}
 .marquee{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:13px 0;border-block:4px solid var(--amber)}
 .marquee div{display:inline-block;font-weight:800;letter-spacing:.22em;font-size:14px;animation:mq 26s linear infinite}
 .marquee span{color:var(--amber);margin:0 14px}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 section{max-width:1240px;margin:0 auto;padding:80px 28px 10px;scroll-margin-top:84px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:30px}
-.sec-head h2{font-family:var(--serif);font-weight:650;font-size:clamp(34px,5vw,54px)}
-.sec-head .no{font-family:var(--mono);font-size:12px;letter-spacing:.25em;color:#7a7263}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(34px,5vw,54px)}
+.sec-head .no{font-family:var(--mono);font-size:12px;letter-spacing:.25em;color:#A7A7A7}
 .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .tabs button{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;border-radius:999px}
 .tabs button .c{color:var(--amber);font-weight:500}
 .tabs button.on{background:var(--ink);color:var(--paper)}
 .cat-block{margin-top:38px}
 .cat-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:20px}
-.cat-head h3{font-family:var(--serif);font-weight:650;font-size:clamp(24px,3.4vw,34px)}
+.cat-head h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.4vw,34px)}
 .cat-head h3 span{color:var(--amber)}
-.cat-head .cnt{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7a7263}
+.cat-head .cnt{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#A7A7A7}
 .cat-head button{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:none;border:none;cursor:pointer;color:var(--ink);border-bottom:2px solid var(--amber);padding-bottom:2px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 18px}
 .plate{cursor:pointer}
-.plate .frame{overflow:hidden;background:#e7e1d2}
+.plate .frame{overflow:hidden;background:#edeae1}
 .plate img{width:100%;height:200px;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .plate:hover img{transform:scale(1.05)}
-.plate h4{font-family:var(--serif);font-weight:650;font-size:16px;margin-top:9px;line-height:1.25}
-.plate .sub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7a7263;margin-top:3px}
+.plate h4{font-family:var(--serif);font-weight:600;font-size:16px;margin-top:9px;line-height:1.25}
+.plate .sub{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A7A7A7;margin-top:3px}
 .plate .num{color:var(--amber)}
 .services{list-style:none}
 .services li{display:flex;gap:26px;align-items:baseline;padding:22px 4px;border-bottom:1px solid var(--line)}
 .services .n{font-family:var(--mono);color:var(--amber);font-size:14px}
-.services h3{font-family:var(--serif);font-weight:650;font-size:clamp(24px,3.4vw,36px)}
-.services p{margin-left:auto;max-width:420px;color:#3d382e;line-height:1.5;font-size:15px}
+.services h3{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.4vw,36px)}
+.services p{margin-left:auto;max-width:420px;color:#3c3b38;line-height:1.5;font-size:15px}
 .ig{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .ig .panel{background:var(--ink);color:var(--paper);padding:36px 30px;text-decoration:none;display:block}
 .ig .panel:hover .go{color:var(--amber)}
-.ig .panel .h{font-family:var(--serif);font-size:30px;font-weight:650;margin:8px 0 6px;word-break:break-all}
+.ig .panel .h{font-family:var(--serif);font-size:30px;font-weight:600;margin:8px 0 6px;word-break:break-all}
 .ig .panel p{color:var(--grey);line-height:1.5;font-size:15px}
 .ig .panel .go{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:20px;display:inline-block}
 .ig .panel .tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--amber);text-transform:uppercase}
 .about{display:grid;grid-template-columns:380px 1fr;gap:44px;align-items:start}
 .about img{width:100%;display:block}
-.about p{font-size:17px;line-height:1.65;color:#3d382e;margin-bottom:16px;max-width:620px}
+.about p{font-size:17px;line-height:1.65;color:#3c3b38;margin-bottom:16px;max-width:620px}
 .about p b{color:var(--ink)}
 .contact-box{background:var(--amber);padding:52px 34px}
-.contact-box h3{font-family:var(--serif);font-weight:650;font-size:clamp(30px,4.6vw,48px);line-height:1.1}
+.contact-box h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.6vw,48px);line-height:1.1}
 .contact-box a.btn{display:inline-block;margin-top:24px;background:var(--ink);color:var(--paper);text-decoration:none;padding:15px 30px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase}
-footer{max-width:1240px;margin:90px auto 0;padding:28px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#7a7263}
-.lb{position:fixed;inset:0;background:rgba(13,13,13,.94);display:none;align-items:center;justify-content:center;z-index:90;flex-direction:column;padding:26px}
+footer{max-width:1240px;margin:90px auto 0;padding:28px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:#A7A7A7}
+.lb{position:fixed;inset:0;background:rgba(10,10,10,.94);display:none;align-items:center;justify-content:center;z-index:90;flex-direction:column;padding:26px}
 .lb.open{display:flex}
 .lb img{max-width:min(1000px,94vw);max-height:76vh;object-fit:contain}
 .lb .cap{color:var(--paper);font-family:var(--serif);font-size:24px;margin-top:18px;text-align:center}
@@ -87,13 +90,14 @@ footer{max-width:1240px;margin:90px auto 0;padding:28px;border-top:2px solid var
 @media (max-width:640px){
   header{padding:10px 16px;gap:10px}
   .brand{gap:9px}
-  .brand img{width:34px;height:34px}
+  .brand img{height:34px}
   .brand b{font-size:13px;white-space:nowrap}
   .brand .tag{display:none}
   nav{white-space:nowrap}
   nav a{font-size:10.5px;letter-spacing:.08em;margin-left:12px}
   nav a:first-child{margin-left:0}
   .hero{padding:118px 20px 42px}
+  .hero-mark{width:76px;margin-bottom:22px}
   section{padding:54px 20px 8px;scroll-margin-top:64px}
   .sec-head{flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:22px}
   .cat-head{flex-wrap:wrap;gap:4px 12px}
@@ -108,14 +112,17 @@ footer{max-width:1240px;margin:90px auto 0;padding:28px;border-top:2px solid var
 </head>
 <body>
 <header>
-  <a class="brand" href="#top"><img src="dp-monogram.png" alt="DP monogram"><span style="color:inherit"><b>DHYAN PATEL</b><span class="tag">Photography and Design · Toronto</span></span></a>
+  <a class="brand" href="#top"><img src="dp-monogram-gold.png" alt="DP monogram"><span style="color:inherit"><b>DHYAN PATEL</b><span class="tag">Photography and Design · Toronto</span></span></a>
   <nav><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 </header>
 
 <div class="hero" id="top">
+  <img class="hero-mark" src="dp-monogram-gold.png" alt="DP monogram">
   <div class="kicker">Portfolio · Toronto, Canada</div>
   <h1>Dhyan <em>Patel</em></h1>
   <p>Photographer and designer crafting images, brands and stories that people remember. Photography, design, colour and content, built as one cohesive body of work.</p>
+  <div class="tagline">Purpose with Precision</div>
+  <div class="values">Create | Serve | Grow</div>
   <div class="rule"></div>
 </div>
 
