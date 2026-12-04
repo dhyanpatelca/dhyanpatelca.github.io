@@ -1,7 +1,7 @@
 :root{
   --ink:#0A0A0A; --paper:#FAF8F3; --gold:#C8A35F; --goldd:#9a743e; --grey:#A7A7A7;
   --body:#3c3b38; --line:#e3ded2; --card:#fffdf8; --olive:#2E3B31;
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; --mono:"IBM Plex Mono",monospace;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; --mono:"Inter",Helvetica,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
