@@ -179,6 +179,11 @@ header .panel a.on{color:var(--goldd)}
 header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);flex:none}
 .pagehero h1 .caret{display:inline-block;width:4px;height:.8em;background:var(--gold);margin-left:7px;vertical-align:-.05em;animation:blink 1.05s steps(1) infinite;transition:opacity .6s ease}
 .pagehero h1 .caret.done{opacity:0;animation:none}
+.promo{background:var(--ink);color:var(--paper);text-align:center;padding:84px 28px;border-radius:28px;margin:6px 0 90px;box-shadow:0 40px 80px rgba(10,10,10,.18)}
+.promo .kicker{color:var(--gold)}
+.promo h2{font-family:var(--serif);font-weight:600;font-size:clamp(38px,5.4vw,58px);line-height:1.05;margin:16px 0 14px;color:var(--paper)}
+.promo h2 em{font-style:italic;color:var(--gold)}
+.promo p{color:#cfc9ba;max-width:560px;margin:0 auto 30px;font-size:16.5px;line-height:1.65}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
