@@ -191,6 +191,43 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 .meet h2 em{font-style:italic;color:var(--gold)}
 .meet .more{color:var(--goldd);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--gold);padding-bottom:2px}
 @keyframes blink{50%{opacity:0}}
+@media (prefers-color-scheme: dark){
+  body{background:#0A0A0A;color:var(--paper)}
+  header{background:rgba(10,10,10,.85);border-bottom-color:rgba(250,248,243,.09)}
+  header.scrolled{background:rgba(10,10,10,.95);box-shadow:0 12px 32px rgba(0,0,0,.5)}
+  .brand b{color:var(--paper)}
+  .brand img{content:url("dp-monogram-gold-clear.png")}
+  .hero .mark{content:url("dp-monogram-gold-clear.png")}
+  .kicker{color:var(--gold)}
+  .hero .name{color:var(--paper)}
+  .meet h2{color:var(--paper)}
+  .blurb p{color:var(--paper)}
+  .hero p,.pagehero p,.feature p,.card p,.about p{color:#b9b3a4}
+  .about p b{color:var(--paper)}
+  .avail{color:#b9b3a4}
+  .hero .values{color:#8d8a83}
+  .btn{background:var(--paper);color:#0A0A0A}
+  .btn.gold{background:var(--gold);color:#0A0A0A}
+  .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
+  .tile{background:#141311}
+  .band{border-top:1px solid rgba(200,163,95,.25);border-bottom:1px solid rgba(200,163,95,.25)}
+  .card{background:#141311;border-color:rgba(250,248,243,.12)}
+  .card:hover{box-shadow:0 22px 40px rgba(0,0,0,.5)}
+  .plate .frame{background:#1a1917}
+  .plate .sub{color:#8d8a83}
+  .ig .panel{border:1px solid rgba(200,163,95,.22)}
+  .chapters li{border-bottom-color:rgba(250,248,243,.12)}
+  .pager{border-top-color:rgba(250,248,243,.12)}
+  .menubtn{border-color:var(--paper);color:var(--paper)}
+  .menubtn:hover{border-color:var(--gold);color:var(--gold)}
+  .menubtn[aria-expanded="true"]{background:var(--paper);color:#0A0A0A;border-color:var(--paper)}
+  header .panel{background:rgba(18,17,15,.97);border-color:rgba(250,248,243,.12);box-shadow:0 30px 60px rgba(0,0,0,.6)}
+  header .panel a{color:var(--paper)}
+  header .panel a:hover{background:#1e1c19;color:var(--gold)}
+  header .panel a.on{color:var(--gold)}
+  .promo{border:1px solid rgba(200,163,95,.35)}
+  footer{border-top:1px solid rgba(200,163,95,.25)}
+}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
