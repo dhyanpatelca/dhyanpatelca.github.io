@@ -79,6 +79,14 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .ig .panel p{color:var(--grey);line-height:1.55;font-size:15px}
 .ig .panel .go{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-top:22px;display:inline-block;color:var(--gold)}
 .ig .panel .tag{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+
+.reels{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:34px 0 10px;max-width:780px}
+
+.reel video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:18px;background:#0C0C0C;box-shadow:0 18px 40px rgba(18,18,18,.16)}
+
+.reel h4{font-family:var(--serif);font-weight:400;font-size:22px;margin-top:14px;line-height:1.25}
+
+.reel .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#8d8a83;margin-top:4px}
 .about{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start;padding:34px 0 10px}
 .about img{width:100%;display:block;border-radius:20px;box-shadow:0 20px 44px rgba(10,10,10,.14)}
 .about p{font-size:17px;line-height:1.68;color:var(--body);margin-bottom:17px;max-width:640px}
@@ -113,7 +121,7 @@ footer .base{max-width:1240px;margin:0 auto;padding:20px 28px 30px;border-top:1p
 footer .copy{max-width:1240px;margin:0 auto;padding:0 28px 34px;font-size:12.5px;line-height:1.65;color:#8d8a83}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (max-width:980px){.tiles{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.ig{grid-template-columns:1fr}.about{grid-template-columns:1fr}.feature{grid-template-columns:1fr}}
+@media (max-width:980px){.tiles{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.ig{grid-template-columns:1fr}.reels{grid-template-columns:1fr;max-width:420px}.about{grid-template-columns:1fr}.feature{grid-template-columns:1fr}}
 @media (max-width:640px){
   header{padding:0 16px}
   nav{gap:18px}
