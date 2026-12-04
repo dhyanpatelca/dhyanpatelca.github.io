@@ -23,3 +23,22 @@ document.querySelectorAll('.rv').forEach(el=>{
 });
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const tw=document.getElementById('tw');
+if(tw){
+  const words=['Photography','Design','Illustration','Social Media'];
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    tw.textContent=words[0];
+  }else{
+    let wi=0,ci=0,del=false;
+    const tick=()=>{
+      const w=words[wi];
+      tw.textContent=w.slice(0,ci);
+      let wait=del?38:78;
+      if(!del&&ci===w.length){wait=1700;del=true;}
+      else if(del&&ci===0){del=false;wi=(wi+1)%words.length;wait=380;}
+      else ci+=del?-1:1;
+      setTimeout(tick,wait);
+    };
+    tick();
+  }
+}
