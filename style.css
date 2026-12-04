@@ -96,7 +96,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .bigmail .addr{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.6vw,46px);word-break:break-all}
 footer{background:var(--ink);color:var(--grey);margin-top:96px}
 footer .in{max-width:1240px;margin:0 auto;padding:56px 28px 40px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
-footer img{height:56px;width:auto;display:block;margin-bottom:14px}
+footer img{height:92px;width:92px;object-fit:cover;display:block;margin-bottom:14px;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)}
 footer .fn a{display:block;text-decoration:none;color:#d8d5cc;font-size:14px;margin-bottom:9px}
 footer .fn a:hover{color:var(--gold)}
 footer .fh{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
