@@ -150,12 +150,12 @@ if(simEl){
     $('pv-fg').style.filter='blur('+blurAt(r.s/3,r).toFixed(1)+'px)';
     $('pv-bg').style.filter='blur('+blurAt(Infinity,r).toFixed(1)+'px)';
     let v;
-    if(!isFinite(r.total))v='From '+fmtD(r.Dn)+' to infinity, everything is sharp. The background holds its detail — the scene tells the whole story.';
-    else if(r.total/FT<0.3)v='A razor-thin slice of focus. Only the exact plane you focus on is sharp — at '+('f/'+r.N)+', the rest melts away.';
-    else if(r.total/FT<1.5)v='A thin band of sharpness around your subject. Eyes sharp, ears soft — the classic portrait look.';
+    if(!isFinite(r.total))v='From '+fmtD(r.Dn)+' to infinity, everything is sharp. The background holds its detail, and the scene tells the whole story.';
+    else if(r.total/FT<0.3)v='A razor-thin slice of focus. Only the exact plane you focus on is sharp. At '+('f/'+r.N)+', the rest melts away.';
+    else if(r.total/FT<1.5)v='A thin band of sharpness around your subject. Eyes sharp, ears soft: the classic portrait look.';
     else if(r.total/FT<6)v='Your subject and its immediate surroundings are sharp, while the distance softens into a clean backdrop.';
     else if(r.total/FT<30)v='A deep field of focus. Most of the scene reads clearly, with only the far distance going gentle.';
-    else v='Nearly everything is sharp, front to back. This is landscape territory — detail everywhere you look.';
+    else v='Nearly everything is sharp, front to back. This is landscape territory, detail everywhere you look.';
     $('sim-verdict').textContent=v;
   }
   const onSlide=()=>{state.dist=+distR.value;state.focal=+focalR.value;state.apIdx=+apR.value;clearPresets();render()};
