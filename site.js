@@ -184,6 +184,15 @@ if(simEl){
   }));
   render();
 }
+const simUp=document.getElementById('sim-upload');
+if(simUp){
+  simUp.addEventListener('change',()=>{
+    const f=simUp.files&&simUp.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{['pv-fg','pv-subj','pv-bg'].forEach(id=>{const im=document.getElementById(id); if(im)im.src=r.result;});};
+    r.readAsDataURL(f);
+  });
+}
 const expEl=document.getElementById('expsim');
 if(expEl){
   const APS=[1.4,2,2.8,4,5.6,8,11,16];
@@ -212,6 +221,8 @@ if(expEl){
     $('exp-needle').style.left=(50+Math.max(-3,Math.min(3,off))/3*46)+'%';
     $('exp-over').setAttribute('opacity',off>0?Math.min(0.72,off*0.30).toFixed(2):0);
     $('exp-under').setAttribute('opacity',off<0?Math.min(0.85,-off*0.32).toFixed(2):0);
+    const ov2=$('exp-over2');
+    if(ov2){ov2.setAttribute('opacity',off>0?Math.min(0.72,off*0.30).toFixed(2):0);$('exp-under2').setAttribute('opacity',off<0?Math.min(0.85,-off*0.32).toFixed(2):0);}
     const bgBlur=Math.max(0,(3-st.ap))*2.1, fgBlur=bgBlur*1.6;
     $('exp-fbg-b').setAttribute('stdDeviation',bgBlur.toFixed(1));
     $('exp-ffg-b').setAttribute('stdDeviation',fgBlur.toFixed(1));
@@ -222,10 +233,13 @@ if(expEl){
     $('exp-fmove-b').setAttribute('stdDeviation',mBlur.toFixed(1)+' 0');
     const shake=st.sh>=5?Math.min(2.6,(t-1/30)*8):0;
     $('exp-fshake-b').setAttribute('stdDeviation',shake.toFixed(1));
+    const eph=$('exp-photo');
+    if(eph&&eph.dataset.on)eph.style.filter='blur('+((mBlur*0.22)+shake).toFixed(1)+'px)';
     const motSubs=['Frozen solid','Frozen solid','Frozen','Mostly sharp','A hint of blur on movers','Noticeable streaks','Long streaks','Light trails','Light trails','Light trails','Light trails'];
     $('e-mot').textContent=SHL[st.sh]; $('e-mot-s').textContent=shake>0.3?'Camera shake creeps in':motSubs[st.sh];
     const nOp=[0,0.02,0.05,0.09,0.14,0.20,0.27,0.35][st.iso];
     $('exp-noise').setAttribute('opacity',nOp);
+    const nz2=$('exp-noise2'); if(nz2)nz2.setAttribute('opacity',nOp);
     const noiSubs=['Clean','Clean','Fine grain','Fine grain','Visible grain','Strong grain','Heavy grain','Heavy grain'];
     $('e-noise').textContent='ISO '+ISS[st.iso]; $('e-noise-s').textContent=noiSubs[st.iso];
     let v;
@@ -273,6 +287,18 @@ if(expEl){
       render();
     });
   });
+  const expUp=$('exp-upload');
+  if(expUp)expUp.addEventListener('change',()=>{
+    const f=expUp.files&&expUp.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{const ph=$('exp-photo'); ph.src=r.result; ph.dataset.on='1'; $('exp-photowrap').classList.add('on'); $('exp-scene').style.display='none'; $('exp-reset').style.display=''; render();};
+    r.readAsDataURL(f);
+  });
+  const expRs=$('exp-reset');
+  if(expRs)expRs.addEventListener('click',()=>{
+    const ph=$('exp-photo'); ph.dataset.on=''; ph.style.filter='';
+    $('exp-photowrap').classList.remove('on'); $('exp-scene').style.display=''; expRs.style.display='none'; render();
+  });
   render();
 }
 const ftEl=document.getElementById('ftsim');
@@ -300,7 +326,7 @@ if(ftEl){
     $('ft-track-v').textContent=st.track+' px';
     $('ft-lead-v').textContent=st.lead+'%';
     const stage=$('ft-stage'),pal=STAGES[st.stage];
-    stage.style.background=pal.bg; stage.style.color=pal.ink;
+    if(!stage.classList.contains('onphoto')){stage.style.background=pal.bg; stage.style.color=pal.ink;}
     const H=$('ft-h'),B=$('ft-b'),K=$('ft-kick');
     H.style.fontFamily=FONTS[st.h].fam; H.style.fontSize=st.size+'px';
     H.style.letterSpacing=st.track+'px'; H.style.lineHeight=st.lead/100;
@@ -343,6 +369,15 @@ if(ftEl){
   });
   $('ft-htext').addEventListener('input',e=>{$('ft-h').textContent=e.target.value||'Light leaves an impression';});
   $('ft-btext').addEventListener('input',e=>{$('ft-b').textContent=e.target.value||'Great design gives it structure. Type is the voice of the page before a single word is read, and pairing two faces is a conversation, not a coincidence.';});
+  const ftUp=$('ft-upload');
+  if(ftUp)ftUp.addEventListener('change',()=>{
+    const f=ftUp.files&&ftUp.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{const s=$('ft-stage'); s.style.backgroundImage='url('+r.result+')'; s.style.backgroundSize='cover'; s.style.backgroundPosition='center'; s.classList.add('onphoto'); s.style.color='#F7F4EE'; $('ft-remove').style.display='';};
+    r.readAsDataURL(f);
+  });
+  const ftRm=$('ft-remove');
+  if(ftRm)ftRm.addEventListener('click',()=>{const s=$('ft-stage'); s.style.backgroundImage=''; s.classList.remove('onphoto'); ftRm.style.display='none'; render();});
   render();
 }
 const dlEl=document.getElementById('designlab');
@@ -402,5 +437,14 @@ if(dlEl){
   document.querySelectorAll('#dl-layout button').forEach(b=>b.addEventListener('click',()=>{st.layout=b.dataset.layout;render();}));
   document.querySelectorAll('#dl-pal button').forEach(b=>b.addEventListener('click',()=>{st.pal=b.dataset.pal;render();}));
   document.querySelectorAll('#dl-gridseg button').forEach(b=>b.addEventListener('click',()=>{st.grid=b.dataset.grid==='on';render();}));
+  const dlUp=$('dl-upload');
+  if(dlUp)dlUp.addEventListener('change',()=>{
+    const f=dlUp.files&&dlUp.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{$('dl-img').src=r.result; $('dl-reset').style.display='';};
+    r.readAsDataURL(f);
+  });
+  const dlRs=$('dl-reset');
+  if(dlRs)dlRs.addEventListener('click',()=>{$('dl-img').src='toronto-skyline-sunset.jpg'; dlRs.style.display='none';});
   render();
 }

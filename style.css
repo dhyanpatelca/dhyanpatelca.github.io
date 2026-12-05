@@ -302,6 +302,16 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 .poster.lay-split .p-foot{grid-column:1}
 .grid-overlay{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background-image:linear-gradient(to right, rgba(166,129,82,.22) 1px, transparent 1px),linear-gradient(to bottom, rgba(166,129,82,.22) 1px, transparent 1px);background-size:34px 34px;transition:opacity .3s ease}
 .grid-overlay.on{opacity:1}
+.uprow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.upbtn{display:inline-flex;align-items:center;gap:9px;padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-size:13.5px;font-weight:600;cursor:pointer;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.upbtn:hover{background:var(--gold);border-color:var(--gold);color:#0C0C0C}
+.upnote{font-size:12.5px;color:var(--grey)}
+.exp-photowrap{display:none;position:relative;border-radius:12px;overflow:hidden}
+.exp-photowrap.on{display:block}
+.exp-photowrap img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.exp-photowrap svg{position:absolute;inset:0;width:100%;height:100%}
+.fontstage.onphoto{box-shadow:inset 0 0 0 999px rgba(12,12,12,.34)}
+.fontstage.onphoto .ft-head,.fontstage.onphoto .ft-body,.fontstage.onphoto .ft-kick{text-shadow:0 2px 24px rgba(0,0,0,.5)}
 @media (max-width:760px){.poster.lay-split{grid-template-columns:1fr}.poster.lay-split .p-img{grid-column:1;grid-row:auto;margin-top:18px}.poster .p-img img{height:190px}.fontstage{padding:30px 22px}}
 @media (max-width:980px){.sim .reads{grid-template-columns:repeat(2,1fr)}.sim .controls{grid-template-columns:1fr}.sim .preview{grid-template-columns:1fr}.pv .ph{height:130px}}
 @media (max-width:640px){.sim{padding:24px 18px 22px}.sim .reads{grid-template-columns:repeat(2,1fr)}}
@@ -312,6 +322,7 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
   .expmeter{background:#0C0C0C;border-color:rgba(247,244,238,.12)}
   .txtin{background:#0C0C0C;color:#F7F4EE;border-color:rgba(247,244,238,.2)}
   .fontstage{border-color:rgba(247,244,238,.12)}
+  .upbtn{border-color:var(--paper);color:var(--paper)}
   .chip.done{background:var(--gold);border-color:var(--gold);color:#0C0C0C}
   .read .rv2{color:var(--paper)}
   .sim .verdict{color:var(--paper)}
