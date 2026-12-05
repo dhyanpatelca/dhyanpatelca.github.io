@@ -275,3 +275,132 @@ if(expEl){
   });
   render();
 }
+const ftEl=document.getElementById('ftsim');
+if(ftEl){
+  const FONTS={
+    'Instrument Serif':{fam:"'Instrument Serif',Georgia,serif",cls:'Serif · Editorial voice',grp:'Serif'},
+    'Bodoni Moda':{fam:"'Bodoni Moda',Georgia,serif",cls:'Serif · High contrast Didone',grp:'Serif'},
+    'Fraunces':{fam:"'Fraunces',Georgia,serif",cls:'Serif · Soft old style',grp:'Serif'},
+    'Inter':{fam:"'Inter',Helvetica,Arial,sans-serif",cls:'Sans · Neutral workhorse',grp:'Sans'},
+    'Bricolage Grotesque':{fam:"'Bricolage Grotesque',Helvetica,sans-serif",cls:'Sans · Expressive grotesque',grp:'Sans'},
+    'Space Grotesk':{fam:"'Space Grotesk',Helvetica,sans-serif",cls:'Sans · Technical grotesque',grp:'Sans'},
+    'Anton':{fam:"'Anton',Impact,sans-serif",cls:'Display · Condensed impact',grp:'Display'},
+    'Geist Mono':{fam:"'Geist Mono',monospace",cls:'Mono · Labels and code',grp:'Mono'}
+  };
+  const STAGES={bone:{bg:'#F7F4EE',ink:'#121212'},midnight:{bg:'#0C0C0C',ink:'#F7F4EE'},bronze:{bg:'#A68152',ink:'#0C0C0C'}};
+  const st={h:'Instrument Serif',b:'Inter',size:88,track:0,lead:110,stage:'bone',kase:'asis'};
+  const $=id=>document.getElementById(id);
+  const sizeR=$('ft-size'),trackR=$('ft-track'),leadR=$('ft-lead');
+  function segSet(id,key,val){document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x.dataset[key]===val));}
+  function render(){
+    sizeR.value=st.size; trackR.value=st.track; leadR.value=st.lead;
+    const setFill=(el,min,max)=>{el.style.setProperty('--fill',((el.value-min)/(max-min)*100)+'%')};
+    setFill(sizeR,28,150); setFill(trackR,-2,30); setFill(leadR,90,180);
+    $('ft-size-v').textContent=st.size+' px';
+    $('ft-track-v').textContent=st.track+' px';
+    $('ft-lead-v').textContent=st.lead+'%';
+    const stage=$('ft-stage'),pal=STAGES[st.stage];
+    stage.style.background=pal.bg; stage.style.color=pal.ink;
+    const H=$('ft-h'),B=$('ft-b'),K=$('ft-kick');
+    H.style.fontFamily=FONTS[st.h].fam; H.style.fontSize=st.size+'px';
+    H.style.letterSpacing=st.track+'px'; H.style.lineHeight=st.lead/100;
+    H.style.textTransform=st.kase==='upper'?'uppercase':(st.kase==='lower'?'lowercase':'none');
+    K.style.fontFamily=FONTS[st.h].fam;
+    const bodyPx=Math.max(14,Math.min(26,Math.round(st.size*0.21)));
+    B.style.fontFamily=FONTS[st.b].fam; B.style.fontSize=bodyPx+'px';
+    $('f-h-name').textContent=st.h; $('f-h-cls').textContent=FONTS[st.h].cls;
+    $('f-b-name').textContent=st.b; $('f-b-cls').textContent=FONTS[st.b].cls;
+    $('f-scale').textContent='1 to '+(st.size/bodyPx).toFixed(1);
+    $('f-scale-s').textContent='Headline '+st.size+' px · Body '+bodyPx+' px';
+    segSet('ft-hfonts','font',st.h); segSet('ft-bfonts','font',st.b);
+    segSet('ft-stage-seg','stage',st.stage); segSet('ft-case','kase',st.kase);
+    const gh=FONTS[st.h].grp,gb=FONTS[st.b].grp;
+    let v;
+    if(st.h===st.b)v='One family throughout. Calm and unified, with the contrast carried by size and spacing alone.';
+    else if(gh==='Display')v='A display face is a shout. It works because the partner stays quiet and does the reading.';
+    else if(gb==='Mono')v='Mono for body text is a deliberate texture. Beautiful in short lines, tiring in long ones, and honest about it.';
+    else if(gh==='Mono')v='Mono as the headline gives the page a technical, labelled feel. Keep the lines short and let it be precise.';
+    else if(gh!==gb)v='The classic contract: two families that disagree about shape and agree about proportion. Contrast with manners.';
+    else if(gh==='Serif')v='Two serifs can sing together when their ages differ. Keep the sizes far apart and watch the x heights.';
+    else v='Two sans voices. The contrast has to come from size, weight and spacing, so push the scale until the order is obvious.';
+    $('ft-verdict').textContent=v;
+  }
+  const onSlide=()=>{st.size=+sizeR.value;st.track=+trackR.value;st.lead=+leadR.value;render()};
+  sizeR.addEventListener('input',onSlide); trackR.addEventListener('input',onSlide); leadR.addEventListener('input',onSlide);
+  const wire=(id,fn)=>{document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{fn(b);render();}));};
+  wire('ft-hfonts',b=>{st.h=b.dataset.font;});
+  wire('ft-bfonts',b=>{st.b=b.dataset.font;});
+  wire('ft-stage-seg',b=>{st.stage=b.dataset.stage;});
+  wire('ft-case',b=>{st.kase=b.dataset.kase;});
+  const PAIRS={brand:['Instrument Serif','Inter'],editorial:['Bodoni Moda','Space Grotesk'],poster:['Anton','Inter'],soft:['Fraunces','Inter'],tech:['Space Grotesk','Geist Mono']};
+  document.querySelectorAll('#ft-pairs .chip').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const p=PAIRS[b.dataset.pair]; if(!p)return;
+      st.h=p[0]; st.b=p[1];
+      document.querySelectorAll('#ft-pairs .chip').forEach(x=>x.classList.toggle('on',x===b));
+      render();
+    });
+  });
+  $('ft-htext').addEventListener('input',e=>{$('ft-h').textContent=e.target.value||'Light leaves an impression';});
+  $('ft-btext').addEventListener('input',e=>{$('ft-b').textContent=e.target.value||'Great design gives it structure. Type is the voice of the page before a single word is read, and pairing two faces is a conversation, not a coincidence.';});
+  render();
+}
+const dlEl=document.getElementById('designlab');
+if(dlEl){
+  const PALS={
+    analogous:{bg:'#EAF2EF',ink:'#17352E',ac:'#2E7D6B',ac2:'#7FB069',name:'Analogous',sub:'Neighbours on the wheel. Calm, natural, low tension.'},
+    complementary:{bg:'#FBF3E4',ink:'#22304A',ac:'#E07B39',ac2:'#2F5D8A',name:'Complementary',sub:'Opposites on the wheel. Maximum energy and pop.'},
+    triadic:{bg:'#F7F4EE',ink:'#26221F',ac:'#C2432B',ac2:'#2B6CB0',name:'Triadic',sub:'Three hues, evenly spaced. Bold and balanced.'},
+    monochrome:{bg:'#ECECEC',ink:'#161616',ac:'#5A5A5A',ac2:'#9A9A9A',name:'Monochrome',sub:'One hue, many values. Structure does the talking.'}
+  };
+  const st={layout:'centre',hier:56,space:34,pal:'complementary',grid:false};
+  const $=id=>document.getElementById(id);
+  const hierR=$('dl-hier'),spaceR=$('dl-space');
+  function lum(hex){
+    const c=hex.replace('#','');
+    const f=v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
+    return 0.2126*f(parseInt(c.substr(0,2),16))+0.7152*f(parseInt(c.substr(2,2),16))+0.0722*f(parseInt(c.substr(4,2),16));
+  }
+  function render(){
+    hierR.value=st.hier; spaceR.value=st.space;
+    const setFill=(el,min,max)=>{el.style.setProperty('--fill',((el.value-min)/(max-min)*100)+'%')};
+    setFill(hierR,30,84); setFill(spaceR,18,64);
+    $('dl-hier-v').textContent=st.hier+' px';
+    $('dl-space-v').textContent=st.space+' px';
+    const P=PALS[st.pal],poster=$('dl-poster');
+    poster.style.background=P.bg; poster.style.color=P.ink; poster.style.padding=st.space+'px';
+    poster.className='poster lay-'+st.layout;
+    $('dl-head').style.fontSize=st.hier+'px';
+    $('dl-kick').style.color=P.ac;
+    $('dl-dot').style.color=P.ac2;
+    const gap=Math.round(st.space*0.55)+'px';
+    $('dl-head').style.marginTop=gap;
+    document.querySelectorAll('#dl-poster .p-body, #dl-poster .p-foot').forEach(e=>e.style.marginTop=gap);
+    document.querySelectorAll('#dl-poster .p-img').forEach(e=>{e.style.marginTop=st.layout==='split'?'0':gap;});
+    $('dl-grid').classList.toggle('on',st.grid);
+    $('d-grid-r').textContent=st.grid?'Shown':'Hidden';
+    const L1=lum(P.ink),L2=lum(P.bg);
+    const ratio=(Math.max(L1,L2)+0.05)/(Math.min(L1,L2)+0.05);
+    $('d-contrast').textContent=ratio.toFixed(1)+' to 1';
+    $('d-contrast-s').textContent=ratio>=7?'Passes AAA. Effortless to read.':(ratio>=4.5?'Passes AA for body text.':(ratio>=3?'Large text only. Handle with care.':'Too low. The words fight the ground.'));
+    const hr=st.hier/15;
+    $('d-hier').textContent=hr.toFixed(1)+' to 1';
+    $('d-hier-s').textContent=hr<2?'Gentle. Everything speaks at once.':(hr<3.5?'Clear order of reading.':'Dramatic. The headline owns the page.');
+    $('d-harm').textContent=P.name; $('d-harm-s').textContent=P.sub;
+    let v;
+    if(ratio<3)v='Start here: the headline cannot win against this ground. Change the harmony until the contrast reading passes, then judge the rest.';
+    else if(st.layout==='centre')v='Centred and ceremonial. Symmetry reads as occasion, which is why posters and covers love it.';
+    else if(st.layout==='left')v='Left aligned and editorial. The uneven right edge gives the eye a rhythm to read by.';
+    else v='A split layout argues in two columns at once: the picture as evidence, the words as the verdict.';
+    $('dl-verdict').textContent=v;
+    document.querySelectorAll('#dl-layout button').forEach(x=>x.classList.toggle('on',x.dataset.layout===st.layout));
+    document.querySelectorAll('#dl-pal button').forEach(x=>x.classList.toggle('on',x.dataset.pal===st.pal));
+    document.querySelectorAll('#dl-gridseg button').forEach(x=>x.classList.toggle('on',(x.dataset.grid==='on')===st.grid));
+  }
+  const onSlide=()=>{st.hier=+hierR.value;st.space=+spaceR.value;render()};
+  hierR.addEventListener('input',onSlide); spaceR.addEventListener('input',onSlide);
+  document.querySelectorAll('#dl-layout button').forEach(b=>b.addEventListener('click',()=>{st.layout=b.dataset.layout;render();}));
+  document.querySelectorAll('#dl-pal button').forEach(b=>b.addEventListener('click',()=>{st.pal=b.dataset.pal;render();}));
+  document.querySelectorAll('#dl-gridseg button').forEach(b=>b.addEventListener('click',()=>{st.grid=b.dataset.grid==='on';render();}));
+  render();
+}

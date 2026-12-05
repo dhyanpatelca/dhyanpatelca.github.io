@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0C">
+<title>Design Tester | Layout, Hierarchy and Colour with Dhyan Patel</title>
+<meta name="description" content="An interactive design tester by Dhyan Patel: rearrange a poster layout, push hierarchy and spacing, switch colour harmonies, reveal the grid, and watch contrast and structure readings respond.">
+<link rel="canonical" href="https://dhyanpatelca.github.io/designlab.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhyanpatelca.github.io/designlab.html">
+<meta property="og:site_name" content="Dhyan Patel">
+<meta property="og:title" content="Design Tester | Layout, Hierarchy and Colour with Dhyan Patel">
+<meta property="og:description" content="An interactive design tester by Dhyan Patel: rearrange a poster layout, push hierarchy and spacing, switch colour harmonies, reveal the grid, and watch contrast and structure readings respond.">
+<meta property="og:image" content="https://dhyanpatelca.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Design Tester | Layout, Hierarchy and Colour with Dhyan Patel">
+<meta name="twitter:description" content="An interactive design tester by Dhyan Patel: rearrange a poster layout, push hierarchy and spacing, switch colour harmonies, reveal the grid, and watch contrast and structure readings respond.">
+<meta name="twitter:image" content="https://dhyanpatelca.github.io/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dhyan Patel","jobTitle":"Photographer and Graphic Designer","url":"https://dhyanpatelca.github.io/","email":"mailto:dhyanpatel.frames@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kitchener","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/dhyanpatel.frames","https://www.instagram.com/dhyanpatel.ca","https://www.facebook.com/profile.php?id=61597044907705","https://www.youtube.com/@dhyanpatel.frames","https://www.linkedin.com/in/-dhyanpatel","https://github.com/dhyanpatelca"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
+  <div class="menu">
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+    <nav class="panel" id="menupanel"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="playground.html">Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<div class="pagehero">
+  <div class="kicker">Learn · Interactive</div>
+  <h1>Design Tester<em>.</em></h1>
+  <p>One poster, every lever that shapes it. Rearrange the layout, push the hierarchy, open the spacing, switch the colour harmony, and watch the readings judge your choices.</p>
+</div>
+<div class="wrap">
+  <div class="sim" id="designlab">
+    <div class="poster lay-centre" id="dl-poster">
+      <div class="grid-overlay" id="dl-grid"></div>
+      <div class="p-kicker" id="dl-kick" style="color:#E07B39">Field Notes · Issue 04</div>
+      <div class="p-head" id="dl-head" style="font-size:56px">Design is a decision</div>
+      <p class="p-body">Every layout argues for something. Hierarchy says what matters first, spacing says what belongs together, and colour sets the temperature of the whole argument.</p>
+      <div class="p-img"><img src="toronto-skyline-sunset.jpg" alt="Toronto skyline at sunset, a photograph by Dhyan Patel"></div>
+      <div class="p-foot"><span>Studio Practice</span><span id="dl-dot" style="color:#2F5D8A">●</span><span>Est. 2020</span></div>
+    </div>
+    <div class="reads">
+      <div class="read"><div class="rl">Contrast</div><div class="rv2" id="d-contrast">—</div><div class="rs" id="d-contrast-s">—</div></div>
+      <div class="read"><div class="rl">Hierarchy</div><div class="rv2" id="d-hier">—</div><div class="rs" id="d-hier-s">—</div></div>
+      <div class="read"><div class="rl">Colour Harmony</div><div class="rv2" id="d-harm">—</div><div class="rs" id="d-harm-s">—</div></div>
+      <div class="read"><div class="rl">Grid</div><div class="rv2" id="d-grid-r">Hidden</div><div class="rs">The structure under the picture</div></div>
+    </div>
+    <p class="verdict" id="dl-verdict"></p>
+    <div class="controls">
+      <div class="ctl">
+        <div class="cl"><span class="cn">Layout</span></div>
+        <div class="seg" id="dl-layout"><button class="on" data-layout="centre">Centred</button><button data-layout="left">Left Aligned</button><button data-layout="split">Split</button></div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Colour Harmony</span></div>
+        <div class="seg" id="dl-pal"><button data-pal="analogous">Analogous</button><button class="on" data-pal="complementary">Complementary</button><button data-pal="triadic">Triadic</button><button data-pal="monochrome">Monochrome</button></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Headline Size</span><span class="cv" id="dl-hier-v">56 px</span></div>
+        <input type="range" id="dl-hier" min="30" max="84" step="1" value="56" aria-label="Headline size">
+        <div class="ticks"><span>30 px</span><span>Quiet</span><span>Loud</span><span>84 px</span></div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Spacing</span><span class="cv" id="dl-space-v">34 px</span></div>
+        <input type="range" id="dl-space" min="18" max="64" step="1" value="34" aria-label="Spacing">
+        <div class="ticks"><span>18 px</span><span>Tight</span><span>Open</span><span>64 px</span></div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Structure</span></div>
+        <div class="seg" id="dl-gridseg"><button class="on" data-grid="off">Grid Hidden</button><button data-grid="on">Grid Shown</button></div>
+      </div>
+    </div>
+    <p class="note">None of these levers is decoration. Each one is a claim about what the reader should feel first, and the readings on this bench are the same checks a designer runs before calling a layout finished.</p>
+  </div>
+  <div class="blurb rv">
+    <div class="rule"></div>
+    <p>Part of the <a href="playground.html">Creative Playground</a>. See these decisions made for real in the <a href="design.html">Design archive</a>.</p>
+  </div>
+  <div class="pager"><a href="fonts.html">← Font Tester</a><a href="design.html">Design →</a></div>
+</div>
+<footer>
+  <div class="in">
+    <div>
+      <img src="eclipse-official-ivory-on-midnight.png" alt="Eclipse DP monogram">
+      <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN • STORYTELLING</div>
+    </div>
+    <div class="fn"><div class="fh">Explore</div>
+      <a href="photography.html">Photography</a><a href="playground.html">Creative Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a>
+    </div>
+    <div class="fn"><div class="fh">Connect</div>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener">@dhyanpatel.frames</a>
+      <a href="https://www.instagram.com/dhyanpatel.ca/" target="_blank" rel="noopener">@dhyanpatel.ca</a>
+    </div>
+  </div>
+  <div class="base"><span>LIGHT LEAVES AN IMPRESSION</span><span>KITCHENER · TORONTO, CANADA</span></div>
+  <div class="copy">© 2026 Dhyan Patel. All rights reserved. Every photograph, design and illustration shown here is original work by Dhyan Patel. Nothing on this site may be copied, reproduced, stored or used in any form without prior written permission.</div>
+</footer>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="sub" id="lbsub"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>

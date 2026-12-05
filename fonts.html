@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0C">
+<title>Font Tester | Try Typefaces and Pairings with Dhyan Patel</title>
+<meta name="description" content="An interactive font tester by Dhyan Patel: set your own words in eight typefaces, tune size, tracking and leading, flip the stage, and test headline and body pairings with live verdicts.">
+<link rel="canonical" href="https://dhyanpatelca.github.io/fonts.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhyanpatelca.github.io/fonts.html">
+<meta property="og:site_name" content="Dhyan Patel">
+<meta property="og:title" content="Font Tester | Try Typefaces and Pairings with Dhyan Patel">
+<meta property="og:description" content="An interactive font tester by Dhyan Patel: set your own words in eight typefaces, tune size, tracking and leading, flip the stage, and test headline and body pairings with live verdicts.">
+<meta property="og:image" content="https://dhyanpatelca.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Font Tester | Try Typefaces and Pairings with Dhyan Patel">
+<meta name="twitter:description" content="An interactive font tester by Dhyan Patel: set your own words in eight typefaces, tune size, tracking and leading, flip the stage, and test headline and body pairings with live verdicts.">
+<meta name="twitter:image" content="https://dhyanpatelca.github.io/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dhyan Patel","jobTitle":"Photographer and Graphic Designer","url":"https://dhyanpatelca.github.io/","email":"mailto:dhyanpatel.frames@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kitchener","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/dhyanpatel.frames","https://www.instagram.com/dhyanpatel.ca","https://www.facebook.com/profile.php?id=61597044907705","https://www.youtube.com/@dhyanpatel.frames","https://www.linkedin.com/in/-dhyanpatel","https://github.com/dhyanpatelca"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
+  <div class="menu">
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+    <nav class="panel" id="menupanel"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="playground.html">Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:opsz,wght@6..96,400..800&family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Fraunces:opsz,wght@9..144,300..700&family=Geist+Mono:wght@400;600&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<div class="pagehero">
+  <div class="kicker">Learn · Interactive</div>
+  <h1>Font Tester<em>.</em></h1>
+  <p>Eight typefaces, your own words, and every control that changes how type feels. Set a headline, pair it with a body face, and learn what contrast in type really means.</p>
+</div>
+<div class="wrap">
+  <div class="sim" id="ftsim">
+    <div class="presets" id="ft-pairs">
+      <button class="chip on" data-pair="brand">Brand Standard</button>
+      <button class="chip" data-pair="editorial">Editorial</button>
+      <button class="chip" data-pair="poster">Poster</button>
+      <button class="chip" data-pair="soft">Soft Story</button>
+      <button class="chip" data-pair="tech">Technical</button>
+    </div>
+    <div class="fontstage" id="ft-stage">
+      <div class="ft-kick" id="ft-kick">Aa Ee Gg Rr · 0123456789</div>
+      <div class="ft-head" id="ft-h">Light leaves an impression</div>
+      <p class="ft-body" id="ft-b">Great design gives it structure. Type is the voice of the page before a single word is read, and pairing two faces is a conversation, not a coincidence.</p>
+    </div>
+    <div class="reads">
+      <div class="read"><div class="rl">Headline Face</div><div class="rv2" id="f-h-name">Instrument Serif</div><div class="rs" id="f-h-cls">Serif · Editorial voice</div></div>
+      <div class="read"><div class="rl">Body Face</div><div class="rv2" id="f-b-name">Inter</div><div class="rs" id="f-b-cls">Sans · Neutral workhorse</div></div>
+      <div class="read"><div class="rl">Type Scale</div><div class="rv2" id="f-scale">1 to 4.2</div><div class="rs" id="f-scale-s">Headline 88 px · Body 18 px</div></div>
+      <div class="read"><div class="rl">Stage</div><div class="rv2">Bone</div><div class="rs">Flip the ground under the type</div></div>
+    </div>
+    <p class="verdict" id="ft-verdict"></p>
+    <div class="controls">
+      <div class="ctl">
+        <div class="cl"><span class="cn">Your Words</span></div>
+        <input class="txtin" id="ft-htext" type="text" value="Light leaves an impression" aria-label="Headline text">
+        <input class="txtin" id="ft-btext" type="text" value="Great design gives it structure. Type is the voice of the page before a single word is read, and pairing two faces is a conversation, not a coincidence." aria-label="Body text">
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Headline Face</span></div>
+        <div class="seg" id="ft-hfonts">
+          <button class="on" data-font="Instrument Serif">Instrument Serif</button><button data-font="Bodoni Moda">Bodoni Moda</button><button data-font="Fraunces">Fraunces</button><button data-font="Inter">Inter</button><button data-font="Bricolage Grotesque">Bricolage</button><button data-font="Space Grotesk">Space Grotesk</button><button data-font="Anton">Anton</button><button data-font="Geist Mono">Geist Mono</button>
+        </div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Body Face</span></div>
+        <div class="seg" id="ft-bfonts">
+          <button data-font="Instrument Serif">Instrument Serif</button><button data-font="Bodoni Moda">Bodoni Moda</button><button data-font="Fraunces">Fraunces</button><button class="on" data-font="Inter">Inter</button><button data-font="Bricolage Grotesque">Bricolage</button><button data-font="Space Grotesk">Space Grotesk</button><button data-font="Anton">Anton</button><button data-font="Geist Mono">Geist Mono</button>
+        </div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Headline Size</span><span class="cv" id="ft-size-v">88 px</span></div>
+        <input type="range" id="ft-size" min="28" max="150" step="1" value="88" aria-label="Headline size">
+        <div class="ticks"><span>28 px</span><span>Reading</span><span>Display</span><span>150 px</span></div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Tracking</span><span class="cv" id="ft-track-v">0 px</span></div>
+        <input type="range" id="ft-track" min="-2" max="30" step="1" value="0" aria-label="Letter spacing">
+        <div class="ticks"><span>Tight</span><span>Natural</span><span>Airy</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Leading</span><span class="cv" id="ft-lead-v">110%</span></div>
+        <input type="range" id="ft-lead" min="90" max="180" step="5" value="110" aria-label="Line height">
+        <div class="ticks"><span>90%</span><span>Tight</span><span>Open</span><span>180%</span></div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Stage</span></div>
+        <div class="seg" id="ft-stage-seg"><button class="on" data-stage="bone">Bone</button><button data-stage="midnight">Midnight</button><button data-stage="bronze">Bronze</button></div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Case</span></div>
+        <div class="seg" id="ft-case"><button class="on" data-kase="asis">As Typed</button><button data-kase="upper">Uppercase</button><button data-kase="lower">Lowercase</button></div>
+      </div>
+    </div>
+    <p class="note">A pairing works when the two faces disagree about something and agree about the rest. Contrast of shape with harmony of proportion is the whole game.</p>
+  </div>
+  <div class="blurb rv">
+    <div class="rule"></div>
+    <p>Part of the <a href="playground.html">Creative Playground</a>. The brand itself is set in Instrument Serif and Inter, the first pairing on this bench.</p>
+  </div>
+  <div class="pager"><a href="exposure.html">← Exposure</a><a href="designlab.html">Design Tester →</a></div>
+</div>
+<footer>
+  <div class="in">
+    <div>
+      <img src="eclipse-official-ivory-on-midnight.png" alt="Eclipse DP monogram">
+      <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN • STORYTELLING</div>
+    </div>
+    <div class="fn"><div class="fh">Explore</div>
+      <a href="photography.html">Photography</a><a href="playground.html">Creative Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a>
+    </div>
+    <div class="fn"><div class="fh">Connect</div>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener">@dhyanpatel.frames</a>
+      <a href="https://www.instagram.com/dhyanpatel.ca/" target="_blank" rel="noopener">@dhyanpatel.ca</a>
+    </div>
+  </div>
+  <div class="base"><span>LIGHT LEAVES AN IMPRESSION</span><span>KITCHENER · TORONTO, CANADA</span></div>
+  <div class="copy">© 2026 Dhyan Patel. All rights reserved. Every photograph, design and illustration shown here is original work by Dhyan Patel. Nothing on this site may be copied, reproduced, stored or used in any form without prior written permission.</div>
+</footer>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="sub" id="lbsub"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
