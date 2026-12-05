@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0C">
+<title>Depth of Field Simulator | Learn Photography with Dhyan Patel</title>
+<meta name="description" content="An interactive depth of field simulator by Dhyan Patel: adjust aperture, focal length, distance and sensor size and see what stays sharp, with live near focus, far focus and hyperfocal readings.">
+<link rel="canonical" href="https://dhyanpatelca.github.io/simulator.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhyanpatelca.github.io/simulator.html">
+<meta property="og:site_name" content="Dhyan Patel">
+<meta property="og:title" content="Depth of Field Simulator | Learn Photography with Dhyan Patel">
+<meta property="og:description" content="An interactive depth of field simulator by Dhyan Patel: adjust aperture, focal length, distance and sensor size and see what stays sharp, with live near focus, far focus and hyperfocal readings.">
+<meta property="og:image" content="https://dhyanpatelca.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Depth of Field Simulator | Learn Photography with Dhyan Patel">
+<meta name="twitter:description" content="An interactive depth of field simulator by Dhyan Patel: adjust aperture, focal length, distance and sensor size and see what stays sharp, with live near focus, far focus and hyperfocal readings.">
+<meta name="twitter:image" content="https://dhyanpatelca.github.io/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dhyan Patel","jobTitle":"Photographer and Graphic Designer","url":"https://dhyanpatelca.github.io/","email":"mailto:dhyanpatel.frames@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kitchener","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/dhyanpatel.frames","https://www.instagram.com/dhyanpatel.ca","https://www.facebook.com/profile.php?id=61597044907705","https://www.youtube.com/@dhyanpatel.frames","https://www.linkedin.com/in/-dhyanpatel","https://github.com/dhyanpatelca"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
+  <div class="menu">
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+    <nav class="panel" id="menupanel"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="simulator.html" class=on>Simulator</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<div class="pagehero">
+  <div class="kicker">Learn · Interactive</div>
+  <h1>Depth of Field<em>.</em></h1>
+  <p>The most useful idea in photography, made visible. Adjust the lens, the aperture and the distance, and watch the band of sharpness grow and shrink in real time.</p>
+</div>
+<div class="wrap">
+  <div class="sim" id="sim">
+    <div class="presets" id="sim-presets">
+      <button class="chip" data-preset="macro">Macro / Product</button>
+      <button class="chip on" data-preset="portrait">Portrait Range</button>
+      <button class="chip" data-preset="group">Group / Event</button>
+      <button class="chip" data-preset="landscape">Landscape</button>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Depth of field diagram">
+        <path d="M760 272 L820 196 L872 244 L916 178 L985 272 Z" fill="#8E897F" opacity="0.28"/>
+        <rect id="dof-zone" x="300" y="52" width="120" height="220" fill="#A68152" opacity="0.20"/>
+        <g id="dof-hyp-g"><line id="dof-hyp" x1="600" y1="52" x2="600" y2="272" stroke="#8E897F" stroke-width="1.5" stroke-dasharray="3 6"/><text id="lab-hyp" x="600" y="36" text-anchor="middle" font-size="12.5" fill="#8E897F" font-family="Inter,Helvetica,Arial,sans-serif">Hyperfocal</text></g>
+        <line id="dof-near" x1="300" y1="52" x2="300" y2="272" stroke="#A68152" stroke-width="2" stroke-dasharray="6 5"/>
+        <line id="dof-far" x1="420" y1="52" x2="420" y2="272" stroke="#A68152" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="60" y1="272" x2="985" y2="272" stroke="#8E897F" stroke-width="1.5"/>
+        <g id="dof-cam" fill="#121212"><rect x="16" y="198" width="52" height="38" rx="8"/><rect x="66" y="210" width="20" height="14" rx="3"/><rect x="30" y="188" width="18" height="10" rx="3"/></g>
+        <g id="dof-subj" transform="translate(360,272)"><g id="dof-subj-shape" fill="#121212"></g></g>
+        <text id="lab-near" x="300" y="304" text-anchor="middle" font-size="13.5" fill="#403E39" font-family="Inter,Helvetica,Arial,sans-serif">Near</text>
+        <text id="lab-focus" x="360" y="304" text-anchor="middle" font-size="13.5" font-weight="600" fill="#86663F" font-family="Inter,Helvetica,Arial,sans-serif">Focus</text>
+        <text id="lab-far" x="420" y="304" text-anchor="middle" font-size="13.5" fill="#403E39" font-family="Inter,Helvetica,Arial,sans-serif">Far</text>
+      </svg>
+    </div>
+    <div class="reads">
+      <div class="read"><div class="rl">Near Focus</div><div class="rv2" id="r-near">—</div><div class="rs">Sharpness begins here</div></div>
+      <div class="read"><div class="rl">Far Focus</div><div class="rv2" id="r-far">—</div><div class="rs">Sharpness ends here</div></div>
+      <div class="read"><div class="rl">Total Depth of Field</div><div class="rv2" id="r-total">—</div><div class="rs">The full band of sharp</div></div>
+      <div class="read"><div class="rl">Hyperfocal Distance</div><div class="rv2" id="r-hyper">—</div><div class="rs" id="r-sensor-note">Full Frame</div></div>
+    </div>
+    <p class="verdict" id="sim-verdict"></p>
+    <div class="controls">
+      <div class="ctl">
+        <div class="cl"><span class="cn">Distance to Subject</span><span class="cv" id="sim-dist-v">6 ft</span></div>
+        <input type="range" id="sim-dist" min="1" max="100" step="1" value="6" aria-label="Distance to subject in feet">
+        <div class="ticks"><span>1 ft</span><span>Close</span><span>Far</span><span>100 ft</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Focal Length</span><span class="cv" id="sim-focal-v">85 mm</span></div>
+        <input type="range" id="sim-focal" min="14" max="200" step="1" value="85" aria-label="Focal length in millimetres">
+        <div class="ticks"><span>14 mm</span><span>Wide</span><span>Telephoto</span><span>200 mm</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Aperture</span><span class="cv" id="sim-ap-v">f/1.8</span></div>
+        <input type="range" id="sim-ap" min="0" max="8" step="1" value="1" aria-label="Aperture">
+        <div class="ticks"><span>f/1.4</span><span>Wide open</span><span>Stopped down</span><span>f/22</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Sensor</span></div>
+        <div class="seg" id="sim-sensor">
+          <button class="on" data-sensor="ff">Full Frame</button><button data-sensor="apsc">APS-C</button><button data-sensor="mft">Micro 4/3</button><button data-sensor="mf">Medium Format</button>
+        </div>
+        <div class="cl" style="margin-top:22px"><span class="cn">Subject</span></div>
+        <div class="seg" id="sim-subject">
+          <button class="on" data-subject="human">Person</button><button data-subject="desk">Person at Desk</button><button data-subject="dog">Large Dog</button><button data-subject="product">Product</button>
+        </div>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="pv"><div class="ph"><img id="pv-fg" src="toronto-skyline-sunset.jpg" alt="Foreground preview" style="object-position:18% 50%"></div><div class="pl">Foreground<b>Closer than the focus point</b></div></div>
+      <div class="pv"><div class="ph"><img src="toronto-skyline-sunset.jpg" alt="Subject preview" style="object-position:50% 50%"></div><div class="pl">Subject<b>At the focus point — always sharp</b></div></div>
+      <div class="pv"><div class="ph"><img id="pv-bg" src="toronto-skyline-sunset.jpg" alt="Background preview" style="object-position:82% 50%"></div><div class="pl">Background<b>All the way to infinity</b></div></div>
+    </div>
+    <p class="note">Depth of field is the band of a scene that reads as sharp. Open the aperture, lengthen the lens or move closer, and the band thins. Stop down, widen the lens or step back, and it deepens. Every portrait and landscape in this archive was decided by these three moves.</p>
+  </div>
+  <div class="blurb rv">
+    <div class="rule"></div>
+    <p>Learn it here, then see it in the work — every frame in the archive is this lesson, applied.</p>
+  </div>
+  <div class="pager"><a href="photography.html">← Photography</a><a href="design.html">Design →</a></div>
+</div>
+<footer>
+  <div class="in">
+    <div>
+      <img src="eclipse-official-ivory-on-midnight.png" alt="Eclipse DP monogram">
+      <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN • STORYTELLING</div>
+    </div>
+    <div class="fn"><div class="fh">Explore</div>
+      <a href="photography.html">Photography</a><a href="simulator.html">Simulator</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a>
+    </div>
+    <div class="fn"><div class="fh">Connect</div>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener">@dhyanpatel.frames</a>
+      <a href="https://www.instagram.com/dhyanpatel.ca/" target="_blank" rel="noopener">@dhyanpatel.ca</a>
+    </div>
+  </div>
+  <div class="base"><span>LIGHT LEAVES AN IMPRESSION</span><span>KITCHENER · TORONTO, CANADA</span></div>
+  <div class="copy">© 2026 Dhyan Patel. All rights reserved. Every photograph, design and illustration shown here is original work by Dhyan Patel. Nothing on this site may be copied, reproduced, stored or used in any form without prior written permission.</div>
+</footer>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="sub" id="lbsub"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
