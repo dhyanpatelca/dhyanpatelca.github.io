@@ -58,13 +58,13 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .plate .frame{overflow:hidden;background:#edeae1;border-radius:16px;box-shadow:0 2px 8px rgba(10,10,10,.05)}
 .plate img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .plate:hover img{transform:scale(1.05)}
-.plate h4{font-family:var(--serif);font-weight:400;font-size:18px;margin-top:11px;line-height:1.25}
+.plate h2{font-family:var(--serif);font-weight:400;font-size:18px;margin-top:11px;line-height:1.25}
 .plate .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#8d8a83;margin-top:4px}
 .plate .num{color:var(--goldd)}
 .feature{display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:center;padding:34px 0 10px}
 .feature .frame{border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 24px 48px rgba(10,10,10,.16)}
 .feature img{width:100%;display:block}
-.feature h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1}
+.feature h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,44px);line-height:1.1}
 .feature p{color:var(--body);line-height:1.65;font-size:16.5px;margin-top:14px}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:34px 0 10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 32px;transition:transform .35s ease, box-shadow .35s ease}
@@ -84,7 +84,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 
 .reel video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:18px;background:#0C0C0C;box-shadow:0 18px 40px rgba(18,18,18,.16)}
 
-.reel h4{font-family:var(--serif);font-weight:400;font-size:22px;margin-top:14px;line-height:1.25}
+.reel h3{font-family:var(--serif);font-weight:400;font-size:22px;margin-top:14px;line-height:1.25}
 
 .reel .sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:#8d8a83;margin-top:4px}
 .about{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start;padding:34px 0 10px}
