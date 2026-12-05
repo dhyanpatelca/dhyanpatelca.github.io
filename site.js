@@ -184,3 +184,94 @@ if(simEl){
   }));
   render();
 }
+const expEl=document.getElementById('expsim');
+if(expEl){
+  const APS=[1.4,2,2.8,4,5.6,8,11,16];
+  const SHS=[1/1000,1/500,1/250,1/125,1/60,1/30,1/15,1/8,1/4,1/2,1];
+  const SHL=['1/1000','1/500','1/250','1/125','1/60','1/30','1/15','1/8','1/4','1/2','1 s'];
+  const ISS=[100,200,400,800,1600,3200,6400,12800];
+  const SCENES={sun:{ev:15,ap:5,sh:1,iso:0},golden:{ev:11,ap:2,sh:2,iso:0},shade:{ev:12,ap:3,sh:2,iso:0},indoor:{ev:6,ap:1,sh:4,iso:2},night:{ev:3,ap:0,sh:4,iso:4}};
+  const st={scene:'golden',ap:2,sh:2,iso:0};
+  const $=id=>document.getElementById(id);
+  const apR=$('exp-ap'),shR=$('exp-sh'),isoR=$('exp-iso');
+  function evCam(){return Math.log2((APS[st.ap]*APS[st.ap])/SHS[st.sh])-Math.log2(ISS[st.iso]/100);}
+  function offset(){return SCENES[st.scene].ev-evCam();}
+  function render(){
+    apR.value=st.ap; shR.value=st.sh; isoR.value=st.iso;
+    const setFill=(el,max)=>{el.style.setProperty('--fill',(el.value/max*100)+'%')};
+    setFill(apR,APS.length-1); setFill(shR,SHS.length-1); setFill(isoR,ISS.length-1);
+    $('exp-ap-v').textContent='f/'+APS[st.ap];
+    $('exp-sh-v').textContent=SHL[st.sh];
+    $('exp-iso-v').textContent='ISO '+ISS[st.iso];
+    const off=offset(),ao=Math.abs(off);
+    let ev,evs;
+    if(ao<=0.34){ev='Balanced';evs='Right on the meter';}
+    else if(off>0){ev=ao.toFixed(1)+' stops over';evs='Brighter than the meter wants';}
+    else{ev=ao.toFixed(1)+' stops under';evs='Darker than the meter wants';}
+    $('e-exp').textContent=ev; $('e-exp-s').textContent=evs;
+    $('exp-needle').style.left=(50+Math.max(-3,Math.min(3,off))/3*46)+'%';
+    $('exp-over').setAttribute('opacity',off>0?Math.min(0.72,off*0.30).toFixed(2):0);
+    $('exp-under').setAttribute('opacity',off<0?Math.min(0.85,-off*0.32).toFixed(2):0);
+    const bgBlur=Math.max(0,(3-st.ap))*2.1, fgBlur=bgBlur*1.6;
+    $('exp-fbg-b').setAttribute('stdDeviation',bgBlur.toFixed(1));
+    $('exp-ffg-b').setAttribute('stdDeviation',fgBlur.toFixed(1));
+    const dofSubs=['Very shallow. One plane only','Shallow. The portrait look','Soft background, subject clear','Moderate depth','Deep and detailed','Deep and detailed','Front to back sharp','Front to back sharp'];
+    $('e-dof').textContent='f/'+APS[st.ap]; $('e-dof-s').textContent=dofSubs[st.ap];
+    const t=SHS[st.sh];
+    const mBlur=Math.min(30,t*300);
+    $('exp-fmove-b').setAttribute('stdDeviation',mBlur.toFixed(1)+' 0');
+    const shake=st.sh>=5?Math.min(2.6,(t-1/30)*8):0;
+    $('exp-fshake-b').setAttribute('stdDeviation',shake.toFixed(1));
+    const motSubs=['Frozen solid','Frozen solid','Frozen','Mostly sharp','A hint of blur on movers','Noticeable streaks','Long streaks','Light trails','Light trails','Light trails','Light trails'];
+    $('e-mot').textContent=SHL[st.sh]; $('e-mot-s').textContent=shake>0.3?'Camera shake creeps in':motSubs[st.sh];
+    const nOp=[0,0.02,0.05,0.09,0.14,0.20,0.27,0.35][st.iso];
+    $('exp-noise').setAttribute('opacity',nOp);
+    const noiSubs=['Clean','Clean','Fine grain','Fine grain','Visible grain','Strong grain','Heavy grain','Heavy grain'];
+    $('e-noise').textContent='ISO '+ISS[st.iso]; $('e-noise-s').textContent=noiSubs[st.iso];
+    let v;
+    if(off>1.2)v='Far too bright. Highlights are washing out. Stop down, quicken the shutter, or drop the ISO.';
+    else if(off>0.34)v='A little bright. One stop from any single dial brings it back.';
+    else if(off<-1.2)v='Far too dark. The shadows are empty. Open up, slow the shutter, or raise the ISO.';
+    else if(off<-0.34)v='A little dark. One stop from any single dial brings it back.';
+    else if(st.scene==='night')v='Balanced in the dark. This is the trade every night photographer makes: a wide aperture, a steady hand, and just enough ISO.';
+    else v='Balanced. The meter is satisfied. Now the picture is yours: trade the dials, keep the light, change the look.';
+    $('exp-verdict').textContent=v;
+    const trades=[];
+    const cand=[[st.ap-1,st.sh+1,st.iso],[st.ap+1,st.sh-1,st.iso],[st.ap,st.sh+1,st.iso+1],[st.ap,st.sh-1,st.iso-1],[st.ap-1,st.sh,st.iso-1],[st.ap+1,st.sh,st.iso+1]];
+    const seen={};
+    cand.forEach(c=>{
+      const a=c[0],s=c[1],i=c[2];
+      if(a<0||s<0||i<0||a>APS.length-1||s>SHS.length-1||i>ISS.length-1)return;
+      const key=a+'-'+s+'-'+i; if(seen[key])return; seen[key]=1;
+      const ev2=Math.log2((APS[a]*APS[a])/SHS[s])-Math.log2(ISS[i]/100);
+      if(Math.abs(ev2-evCam())<0.05&&trades.length<3)trades.push(c);
+    });
+    const tw=$('exp-trades'); tw.innerHTML='';
+    trades.forEach(c=>{
+      const b=document.createElement('button');
+      b.textContent='f/'+APS[c[0]]+' · '+SHL[c[1]]+' · ISO '+ISS[c[2]];
+      b.addEventListener('click',()=>{st.ap=c[0];st.sh=c[1];st.iso=c[2];render();});
+      tw.appendChild(b);
+    });
+    if(!trades.length)tw.innerHTML='<span style="font-size:13px;color:var(--grey)">At the edge of the dials. No equal trade from here.</span>';
+    const bal=ao<=0.5;
+    const M={freeze:bal&&st.sh<=2,melt:bal&&st.ap<=1,night:bal&&st.scene==='night'&&st.iso<=5&&st.sh<=4};
+    let done=0;
+    document.querySelectorAll('#exp-missions .chip').forEach(ch=>{
+      const ok=!!M[ch.dataset.mission]; if(ok)done++;
+      ch.classList.toggle('done',ok);
+    });
+    $('exp-mnote').textContent=done===3?'All three challenges complete. You are thinking in stops.':(done===0?'Three challenges wait below the dials. Balance the meter, then chase one.':done+' of three challenges complete.');
+  }
+  const onSlide=()=>{st.ap=+apR.value;st.sh=+shR.value;st.iso=+isoR.value;render()};
+  apR.addEventListener('input',onSlide); shR.addEventListener('input',onSlide); isoR.addEventListener('input',onSlide);
+  document.querySelectorAll('#exp-scenes .chip').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const p=SCENES[b.dataset.scene]; if(!p)return;
+      st.scene=b.dataset.scene; st.ap=p.ap; st.sh=p.sh; st.iso=p.iso;
+      document.querySelectorAll('#exp-scenes .chip').forEach(x=>x.classList.toggle('on',x===b));
+      render();
+    });
+  });
+  render();
+}

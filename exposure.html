@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0C">
+<title>Exposure Triangle Simulator | Learn Photography with Dhyan Patel</title>
+<meta name="description" content="An interactive exposure triangle simulator by Dhyan Patel: trade aperture, shutter speed and ISO against five kinds of light, and watch depth of field, motion blur and grain respond, with three shooting challenges.">
+<link rel="canonical" href="https://dhyanpatelca.github.io/exposure.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhyanpatelca.github.io/exposure.html">
+<meta property="og:site_name" content="Dhyan Patel">
+<meta property="og:title" content="Exposure Triangle Simulator | Learn Photography with Dhyan Patel">
+<meta property="og:description" content="An interactive exposure triangle simulator by Dhyan Patel: trade aperture, shutter speed and ISO against five kinds of light, and watch depth of field, motion blur and grain respond, with three shooting challenges.">
+<meta property="og:image" content="https://dhyanpatelca.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Exposure Triangle Simulator | Learn Photography with Dhyan Patel">
+<meta name="twitter:description" content="An interactive exposure triangle simulator by Dhyan Patel: trade aperture, shutter speed and ISO against five kinds of light, and watch depth of field, motion blur and grain respond, with three shooting challenges.">
+<meta name="twitter:image" content="https://dhyanpatelca.github.io/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dhyan Patel","jobTitle":"Photographer and Graphic Designer","url":"https://dhyanpatelca.github.io/","email":"mailto:dhyanpatel.frames@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kitchener","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/dhyanpatel.frames","https://www.instagram.com/dhyanpatel.ca","https://www.facebook.com/profile.php?id=61597044907705","https://www.youtube.com/@dhyanpatel.frames","https://www.linkedin.com/in/-dhyanpatel","https://github.com/dhyanpatelca"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
+  <div class="menu">
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+    <nav class="panel" id="menupanel"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="simulator.html">Simulator</a><a href="exposure.html" class=on>Exposure</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  </div>
+</header>
+
+<div class="pagehero">
+  <div class="kicker">Learn · Interactive</div>
+  <h1>The Exposure Triangle<em>.</em></h1>
+  <p>Three dials decide every photograph. Aperture, shutter speed and ISO trade light between them, one stop at a time. Move them and watch the same street change.</p>
+</div>
+<div class="wrap">
+  <div class="sim" id="expsim">
+    <div class="presets" id="exp-scenes">
+      <button class="chip" data-scene="sun">Bright Sun</button>
+      <button class="chip on" data-scene="golden">Golden Hour</button>
+      <button class="chip" data-scene="shade">Open Shade</button>
+      <button class="chip" data-scene="indoor">Indoor Evening</button>
+      <button class="chip" data-scene="night">Night Street</button>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Street scene that reacts to aperture, shutter speed and ISO">
+        <defs>
+          <filter id="exp-fbg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="exp-fbg-b" stdDeviation="0"/></filter>
+          <filter id="exp-ffg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur id="exp-ffg-b" stdDeviation="0"/></filter>
+          <filter id="exp-fmove" x="-60%" y="-20%" width="220%" height="140%"><feGaussianBlur id="exp-fmove-b" stdDeviation="0 0"/></filter>
+          <filter id="exp-fshake" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur id="exp-fshake-b" stdDeviation="0"/></filter>
+          <filter id="exp-noisef"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0.6 0.6 0 0"/></filter>
+        </defs>
+        <g filter="url(#exp-fshake)">
+          <rect x="0" y="0" width="1000" height="330" fill="#E9E1CF"/>
+          <circle cx="838" cy="58" r="27" fill="#A68152" opacity="0.5"/>
+          <ellipse cx="180" cy="58" rx="86" ry="17" fill="#F7F4EE" opacity="0.65"/>
+          <ellipse cx="620" cy="38" rx="64" ry="13" fill="#F7F4EE" opacity="0.55"/>
+          <g filter="url(#exp-fbg)" fill="#8E897F" opacity="0.55">
+            <rect x="556" y="122" width="92" height="150"/>
+            <rect x="662" y="92" width="72" height="180"/>
+            <rect x="748" y="142" width="112" height="130"/>
+            <rect x="874" y="107" width="96" height="165"/>
+            <g fill="#F7F4EE" opacity="0.5">
+              <rect x="570" y="140" width="14" height="18"/><rect x="596" y="140" width="14" height="18"/><rect x="570" y="172" width="14" height="18"/><rect x="596" y="172" width="14" height="18"/>
+              <rect x="676" y="112" width="12" height="16"/><rect x="676" y="142" width="12" height="16"/><rect x="676" y="172" width="12" height="16"/>
+              <rect x="764" y="160" width="16" height="20"/><rect x="792" y="160" width="16" height="20"/><rect x="820" y="160" width="16" height="20"/>
+              <rect x="890" y="126" width="14" height="18"/><rect x="916" y="126" width="14" height="18"/><rect x="890" y="158" width="14" height="18"/>
+            </g>
+          </g>
+          <rect x="0" y="272" width="1000" height="58" fill="#D9D1BE"/>
+          <rect x="0" y="240" width="1000" height="32" fill="#B7AE97"/>
+          <rect x="0" y="236" width="1000" height="4" fill="#8E897F" opacity="0.5"/>
+          <rect x="296" y="150" width="5" height="122" fill="#121212"/>
+          <circle cx="298" cy="142" r="10" fill="#A68152"/>
+          <g filter="url(#exp-fmove)">
+            <rect x="648" y="238" width="118" height="26" rx="9" fill="#86663F"/>
+            <path d="M666 238 Q678 218 706 217 L740 217 Q754 218 760 238 Z" fill="#86663F"/>
+            <rect x="682" y="222" width="20" height="12" rx="3" fill="#F7F4EE" opacity="0.55"/>
+            <rect x="708" y="222" width="20" height="12" rx="3" fill="#F7F4EE" opacity="0.55"/>
+            <circle cx="676" cy="266" r="10" fill="#121212"/>
+            <circle cx="740" cy="266" r="10" fill="#121212"/>
+          </g>
+          <g transform="translate(478,270) scale(0.92)" fill="#121212"><circle cx="0" cy="-118" r="13"/><path d="M-11 -104 Q0 -110 11 -104 L14 -58 L8 -58 L10 0 L3 0 L0 -52 L-3 0 L-10 0 L-8 -58 L-14 -58 Z"/></g>
+          <g filter="url(#exp-ffg)">
+            <path d="M40 330 C44 282 40 252 52 216" stroke="#403E39" stroke-width="5" fill="none"/>
+            <circle cx="54" cy="206" r="12" fill="#A68152"/>
+            <ellipse cx="58" cy="302" rx="72" ry="26" fill="#403E39"/>
+            <ellipse cx="128" cy="314" rx="82" ry="21" fill="#403E39"/>
+            <ellipse cx="928" cy="308" rx="92" ry="23" fill="#403E39"/>
+          </g>
+        </g>
+        <rect id="exp-noise" x="0" y="0" width="1000" height="330" filter="url(#exp-noisef)" opacity="0"/>
+        <rect id="exp-under" x="0" y="0" width="1000" height="330" fill="#0C0C0C" opacity="0"/>
+        <rect id="exp-over" x="0" y="0" width="1000" height="330" fill="#FFFFFF" opacity="0"/>
+      </svg>
+    </div>
+    <div class="expmeter">
+      <div class="mtrack"><div class="mtick"></div><div class="needle" id="exp-needle"></div></div>
+      <div class="mlabels"><span>3 stops under</span><span>Balanced</span><span>3 stops over</span></div>
+    </div>
+    <div class="reads">
+      <div class="read"><div class="rl">Exposure</div><div class="rv2" id="e-exp">Balanced</div><div class="rs" id="e-exp-s">Right on the meter</div></div>
+      <div class="read"><div class="rl">Depth of Field</div><div class="rv2" id="e-dof">f/2.8</div><div class="rs" id="e-dof-s">Soft background, subject clear</div></div>
+      <div class="read"><div class="rl">Motion</div><div class="rv2" id="e-mot">1/250</div><div class="rs" id="e-mot-s">Frozen</div></div>
+      <div class="read"><div class="rl">Noise</div><div class="rv2" id="e-noise">ISO 100</div><div class="rs" id="e-noise-s">Clean</div></div>
+    </div>
+    <p class="verdict" id="exp-verdict"></p>
+    <div class="controls">
+      <div class="ctl">
+        <div class="cl"><span class="cn">Aperture</span><span class="cv" id="exp-ap-v">f/2.8</span></div>
+        <input type="range" id="exp-ap" min="0" max="7" step="1" value="2" aria-label="Aperture">
+        <div class="ticks"><span>f/1.4</span><span>Wide open</span><span>Stopped down</span><span>f/16</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Shutter Speed</span><span class="cv" id="exp-sh-v">1/250</span></div>
+        <input type="range" id="exp-sh" min="0" max="10" step="1" value="2" aria-label="Shutter speed">
+        <div class="ticks"><span>1/1000</span><span>Frozen</span><span>Flowing</span><span>1 s</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">ISO</span><span class="cv" id="exp-iso-v">ISO 100</span></div>
+        <input type="range" id="exp-iso" min="0" max="7" step="1" value="0" aria-label="ISO">
+        <div class="ticks"><span>ISO 100</span><span>Clean</span><span>Grain</span><span>ISO 12800</span></div>
+      </div>
+      <div class="ctl">
+        <div class="cl"><span class="cn">Same Light, Different Picture</span></div>
+        <div class="seg" id="exp-trades"></div>
+        <p style="font-size:13px;color:var(--grey);line-height:1.55;margin-top:12px">Each of these lets in exactly the same light. Only the look changes. That is the whole triangle in one line.</p>
+      </div>
+    </div>
+    <div class="mlabel">Challenges</div>
+    <div class="presets" id="exp-missions" style="margin-bottom:0">
+      <span class="chip" data-mission="freeze">Freeze the Motion</span>
+      <span class="chip" data-mission="melt">Melt the Background</span>
+      <span class="chip" data-mission="night">Clean Night Shot</span>
+    </div>
+    <p class="note" id="exp-mnote"></p>
+    <p class="note">Every setting trades something. Aperture trades sharpness front to back. The shutter trades frozen against flowing. ISO trades brightness against grain. There is no single correct exposure, only the exposure that says what you meant.</p>
+  </div>
+  <div class="blurb rv">
+    <div class="rule"></div>
+    <p>Pair this with the <a href="simulator.html">Depth of Field Simulator</a> and the two lessons cover most of what a camera does. Then see both applied in the archive.</p>
+  </div>
+  <div class="pager"><a href="simulator.html">← Simulator</a><a href="photography.html">Photography →</a></div>
+</div>
+<footer>
+  <div class="in">
+    <div>
+      <img src="eclipse-official-ivory-on-midnight.png" alt="Eclipse DP monogram">
+      <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN • STORYTELLING</div>
+    </div>
+    <div class="fn"><div class="fh">Explore</div>
+      <a href="photography.html">Photography</a><a href="simulator.html">Simulator</a><a href="exposure.html">Exposure</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a>
+    </div>
+    <div class="fn"><div class="fh">Connect</div>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener">@dhyanpatel.frames</a>
+      <a href="https://www.instagram.com/dhyanpatel.ca/" target="_blank" rel="noopener">@dhyanpatel.ca</a>
+    </div>
+  </div>
+  <div class="base"><span>LIGHT LEAVES AN IMPRESSION</span><span>KITCHENER · TORONTO, CANADA</span></div>
+  <div class="copy">© 2026 Dhyan Patel. All rights reserved. Every photograph, design and illustration shown here is original work by Dhyan Patel. Nothing on this site may be copied, reproduced, stored or used in any form without prior written permission.</div>
+</footer>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="sub" id="lbsub"></div>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
