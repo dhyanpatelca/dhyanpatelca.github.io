@@ -25,31 +25,45 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261209">
 </head>
 <body>
 <header>
   <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
-  <div class="menu">
-    <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
-    <nav class="panel" id="menupanel"><a href="index.html" class=on>Home</a><a href="photography.html">Photography</a><a href="playground.html">Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <nav class="topnav"><a href="index.html" class=on>Home</a><a href="photography.html">Photography</a><a href="playground.html">Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a></nav>
+  <div class="hactions">
+    <a class="contactbtn" href="contact.html">Contact</a>
+    <div class="menu">
+      <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+      <nav class="panel" id="menupanel"><a href="index.html" class=on>Home</a><a href="photography.html">Photography</a><a href="playground.html">Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    </div>
   </div>
 </header>
 
-<div class="hero">
-  <img class="mark" src="eclipse-official-obsidian-on-bone.png" alt="Eclipse DP monogram">
+<div class="hero2">
+  <div class="stage">
+    <div class="bgword" aria-hidden="true">PHOTOGRAPHER</div>
+    <figure class="arch"><img src="about-portrait.jpg" alt="Portrait of Dhyan Patel"></figure>
+  </div>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="mark-fade-ivory.png"><img class="seal" src="mark-fade-obsidian.png" alt="Eclipse DP monogram"></picture>
   <div class="name">Dhyan <em>Patel</em></div>
   <div class="kicker">Photographer and Designer · Kitchener, Ontario</div>
   <h1>Light leaves<br><em>an impression.</em></h1>
   <p>Images, brands and stories crafted with intent. Photography, design and colour, built as one cohesive body of work.</p>
-  <div class="typer" role="text" aria-label="Photography, design, illustration, social media"><span class="rule"></span><span class="twwrap"><span id="tw"></span><span class="caret"></span></span><span class="rule"></span></div>
   <div class="cta">
     <a class="btn" href="photography.html">View the Work</a>
     <a class="btn ghost" href="contact.html">Start a Project</a>
   </div>
-  <div class="avail"><span class="dot"></span>Now Booking · December 2026</div>
-  <div class="values">Photography | Design</div>
+  <div class="base">
+    <div class="avail"><span class="dot"></span>Now Booking · December 2026</div>
+    <div class="socials">
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.youtube.com/@dhyanpatel.frames" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://www.facebook.com/profile.php?id=61597044907705" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+      <a href="mailto:dhyanpatel.frames@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></a>
+    </div>
+  </div>
 </div>
 <div class="wrap">
   <div class="tiles">
@@ -148,7 +162,7 @@
 <footer>
   <div class="in">
     <div>
-      <img src="eclipse-official-ivory-on-midnight.png" alt="Eclipse DP monogram">
+      <img src="mark-fade-ivory.png" alt="Eclipse DP monogram">
       <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
       <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN</div>
     </div>
@@ -170,6 +184,6 @@
   <div class="cap" id="lbcap"></div>
   <div class="sub" id="lbsub"></div>
 </div>
-<script src="site.js"></script>
+<script src="site.js?v=20261209"></script>
 </body>
 </html>
