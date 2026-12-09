@@ -244,13 +244,13 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 }
 .hero2{padding:132px 28px 0;text-align:center;max-width:1240px;margin:0 auto}
 .hero2 .stage{position:relative;display:flex;justify-content:center;padding-bottom:clamp(64px,9vw,128px)}
-.hero2 .bgword{position:absolute;left:0;right:0;bottom:0;height:1.32em;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:400;font-size:clamp(56px,11.5vw,164px);letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:rgba(134,102,63,.13);-webkit-text-stroke:1px rgba(134,102,63,.38);pointer-events:none;user-select:none}
+.hero2 .bgword{position:absolute;left:0;right:0;bottom:0;height:1.32em;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;font-size:clamp(56px,11.5vw,164px);letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:rgba(134,102,63,.13);-webkit-text-stroke:1px rgba(134,102,63,.38);pointer-events:none;user-select:none}
 .hero2 .bcaret{display:inline-block;width:5px;height:.7em;background:var(--gold);margin-left:16px;flex:none;animation:blink 1.05s steps(1) infinite}
 .hero2 .heromark{position:relative;z-index:1;width:min(290px,60vw);height:auto;display:block;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .05s both,drift 6s ease-in-out 1.4s infinite alternate}
-.hero2 .name{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,44px);line-height:1.05;color:var(--ink);margin-top:24px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .3s both}
+.hero2 .name{font-family:var(--display);font-weight:400;font-size:clamp(30px,4.6vw,44px);line-height:1.05;color:var(--ink);margin-top:24px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .3s both}
 .hero2 .name em{color:var(--gold)}
 .hero2 .kicker{margin-top:12px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .4s both}
-.hero2 h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,8.6vw,112px);line-height:1.02;margin-top:22px;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .5s both}
+.hero2 h1{font-family:var(--display);font-weight:400;font-size:clamp(50px,8.6vw,112px);line-height:1.02;margin-top:22px;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .5s both}
 .hero2 h1 em{color:var(--gold)}
 .hero2 p{font-size:clamp(17px,2.3vw,22px);line-height:1.55;color:var(--body);max-width:660px;margin:24px auto 0;text-wrap:balance;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .62s both}
 .hero2 .cta{animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .74s both}
@@ -377,3 +377,21 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none}
 }
+
+/* --- Sprint paper style (2026-12-09): billboard headlines, pill buttons, flat paper cards, sticker, swoosh, giant footer word --- */
+.btn{border-radius:999px}
+.btn::after{content:"92";margin-left:9px;font-weight:600}
+.card{border-radius:16px;box-shadow:none}
+.tile{border-radius:16px}
+.plate .frame{border-radius:14px}
+.promo{border-radius:18px}
+.kicker{display:inline-flex;align-items:center;gap:14px}
+.kicker::after{content:"";width:46px;height:2px;background:var(--gold);flex:none}
+.pagehero h1,.secttl h2,.band h2,.hero2 h1{text-transform:uppercase;letter-spacing:.015em}
+.hero2 h1{line-height:1.0}
+.hero2 h1 em{position:relative;white-space:nowrap}
+.hero2 h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.1em;height:.13em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 Q 60 2 110 8 T 197 6' fill='none' stroke='%23A68152' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.sticker{position:absolute;top:2px;right:clamp(4px,5vw,84px);width:118px;height:118px;z-index:2;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer .giant{font-family:var(--display);font-size:clamp(50px,11vw,164px);line-height:1.04;text-align:center;color:var(--paper);opacity:.13;letter-spacing:.05em;padding:36px 16px 4px;white-space:nowrap;user-select:none}
+@media (max-width:640px){.sticker{width:84px;height:84px;right:0}}
