@@ -27,9 +27,9 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .hero h1 em{color:var(--gold)}
 .hero p{font-size:clamp(17px,2.3vw,22px);line-height:1.55;color:var(--body);max-width:660px;margin:26px auto 0;text-wrap:balance}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;padding:15px 32px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.02em;transition:transform .25s ease, box-shadow .25s ease}
+.btn{display:inline-block;background:var(--gold);color:#0C0C0C;text-decoration:none;padding:15px 32px;border-radius:999px;font-size:14.5px;font-weight:600;letter-spacing:.02em;transition:transform .25s ease, box-shadow .25s ease}
 .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(10,10,10,.18)}
-.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#0C0C0C}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .hero .values{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--grey);margin-top:38px;text-indent:.34em}
 .pagehero{padding:158px 28px 30px;max-width:1240px;margin:0 auto}
@@ -52,7 +52,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .band h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,64px);line-height:1.08;margin:16px 0 14px;max-width:760px}
 .band h2 em{color:var(--gold)}
 .band p{color:#cfccc4;line-height:1.6;font-size:17px;max-width:620px}
-.band .btn{margin-top:32px;background:var(--gold);color:var(--ink)}
+.band .btn{margin-top:32px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 20px;padding:34px 0 10px}
 .plate{cursor:pointer}
 .plate .frame{overflow:hidden;background:#edeae1;border-radius:16px;box-shadow:0 2px 8px rgba(10,10,10,.05)}
@@ -213,7 +213,7 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
   .about p b{color:var(--paper)}
   .avail{color:#b9b3a4}
   .hero .values{color:#8d8a83}
-  .btn{background:var(--paper);color:#0C0C0C}
+  .btn{background:var(--gold);color:#0C0C0C}
   .btn.gold{background:var(--gold);color:#0C0C0C}
   .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}
   .tile{background:#141311}
