@@ -1,7 +1,7 @@
 :root{
   --ink:#121212; --paper:#F7F4EE; --gold:#A68152; --goldd:#86663F; --grey:#8E897F;
   --body:#403E39; --line:#E4DFD3; --card:#FCFAF5; --olive:#86663F;
-  --serif:"Instrument Serif",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; --mono:"Inter",Helvetica,Arial,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif; --display:Prata,Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; --mono:"Inter",Helvetica,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 
@@ -23,7 +23,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.3em;color:var(--goldd);text-transform:uppercase}
 .hero{padding:196px 28px 104px;text-align:center;max-width:1020px;margin:0 auto}
 .hero .mark{width:min(430px,80vw);height:auto;margin:0 auto;display:block;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 98%);mask-image:radial-gradient(closest-side,#000 62%,transparent 98%)}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(60px,9.8vw,132px);line-height:1.02;letter-spacing:0;margin-top:26px}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(60px,9.8vw,132px);line-height:1.02;letter-spacing:0;margin-top:26px}
 .hero h1 em{color:var(--gold)}
 .hero p{font-size:clamp(17px,2.3vw,22px);line-height:1.55;color:var(--body);max-width:660px;margin:26px auto 0;text-wrap:balance}
 .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
@@ -33,7 +33,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .hero .values{font-family:var(--mono);font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--grey);margin-top:38px;text-indent:.34em}
 .pagehero{padding:158px 28px 30px;max-width:1240px;margin:0 auto}
-.pagehero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,7.4vw,88px);line-height:1.03;margin:16px 0 12px}
+.pagehero h1{font-family:var(--display);font-weight:400;font-size:clamp(46px,7.4vw,88px);line-height:1.03;margin:16px 0 12px}
 .pagehero h1 em{color:var(--gold)}
 .pagehero p{font-size:clamp(16px,2vw,20px);line-height:1.55;color:var(--body);max-width:640px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:26px 0 6px}
@@ -49,7 +49,7 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .band{background:var(--ink);color:var(--paper);margin-top:84px}
 .band .in{max-width:1240px;margin:0 auto;padding:92px 28px}
 .band .kicker{color:var(--gold)}
-.band h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5.6vw,64px);line-height:1.08;margin:16px 0 14px;max-width:760px}
+.band h2{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.6vw,64px);line-height:1.08;margin:16px 0 14px;max-width:760px}
 .band h2 em{color:var(--gold)}
 .band p{color:#cfccc4;line-height:1.6;font-size:17px;max-width:620px}
 .band .btn{margin-top:32px}
@@ -101,9 +101,9 @@ nav a.on{color:var(--ink);border-bottom-color:var(--gold)}
 .pager a{text-decoration:none;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .pager a:hover{color:var(--goldd)}
 .secttl{padding:70px 0 0}
-.secttl h2{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.6vw,50px);margin-top:12px}
+.secttl h2{font-family:var(--display);font-weight:400;font-size:clamp(32px,4.6vw,50px);margin-top:12px}
 .bigmail{padding:30px 0 6px;text-align:center}
-.bigmail .addr{font-family:var(--serif);font-weight:400;font-size:clamp(26px,4.6vw,46px);word-break:break-all}
+.bigmail .addr{font-family:var(--display);font-weight:400;font-size:clamp(26px,4.6vw,46px);word-break:break-all}
 footer{background:var(--ink);color:var(--grey);margin-top:96px}
 footer .in{max-width:1240px;margin:0 auto;padding:56px 28px 40px;display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
 footer img{height:92px;width:92px;object-fit:contain;display:block;margin-bottom:14px}
@@ -144,7 +144,7 @@ body{animation:pageIn .5s ease both}
 @keyframes riseIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 .hero .mark{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .05s both,drift 6s ease-in-out 1.4s infinite alternate}
-.hero .name{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,68px);line-height:1.05;color:var(--ink);margin-top:26px}
+.hero .name{font-family:var(--display);font-weight:400;font-size:clamp(40px,6.4vw,68px);line-height:1.05;color:var(--ink);margin-top:26px}
 .hero .name em{color:var(--gold)}
 .hero .kicker{margin-top:16px;text-indent:.3em;text-wrap:balance}
 .hero .name{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .16s both}
