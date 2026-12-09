@@ -389,9 +389,23 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 .kicker::after{content:"";width:46px;height:2px;background:var(--gold);flex:none}
 .pagehero h1,.secttl h2,.band h2,.hero2 h1{text-transform:uppercase;letter-spacing:.015em}
 .hero2 h1{line-height:1.0}
-.hero2 h1 em{position:relative;white-space:nowrap}
+.hero2 h1 em{position:relative}
 .hero2 h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.1em;height:.13em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10 Q 60 2 110 8 T 197 6' fill='none' stroke='%23A68152' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
 .sticker{position:absolute;top:2px;right:clamp(4px,5vw,84px);width:118px;height:118px;z-index:2;animation:spin 16s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 footer .giant{font-family:var(--display);font-size:clamp(50px,11vw,164px);line-height:1.04;text-align:center;color:var(--paper);opacity:.13;letter-spacing:.05em;padding:36px 16px 4px;white-space:nowrap;user-select:none}
 @media (max-width:640px){.sticker{width:84px;height:84px;right:0}}
+
+/* --- Mobile refinement (2026-12-09, after his phone screenshot): uncrowd the hero, scale the billboard type to the screen --- */
+@media (max-width:640px){
+  .hero2 h1{font-size:clamp(35px,10.6vw,50px);letter-spacing:.01em;margin-top:18px}
+  .hero2 .bgword{font-size:clamp(32px,9vw,54px);letter-spacing:.03em}
+  .hero2 .kicker::after{display:none}
+  .hero2 .kicker{margin-top:10px}
+  .hero2 .cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+  .hero2 .cta .btn{text-align:center}
+  .hero2 .stage{padding-bottom:44px}
+  .hero2 .name{margin-top:20px}
+  .sticker{top:-4px}
+  footer .giant{font-size:12.6vw;letter-spacing:.03em}
+}
