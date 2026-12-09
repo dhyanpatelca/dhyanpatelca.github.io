@@ -269,7 +269,7 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 .hero2 .socials svg{width:21px;height:21px;display:block}
 @media (max-width:640px){
   .hero2{padding:116px 20px 0}
-  .hero2 .heromark{width:min(205px,58vw)}
+  .hero2 .heromark{width:min(150px,42vw)}
   .hero2 .base{margin-top:46px}
   .contactbtn{padding:11px 15px}
   header{gap:10px;padding:0 12px}
