@@ -242,15 +242,15 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
   .topnav{display:flex;gap:26px}
   header .menu{display:none}
 }
-.hero2{padding:148px 28px 0;text-align:center;max-width:1240px;margin:0 auto}
+.hero2{padding:132px 28px 0;text-align:center;max-width:1240px;margin:0 auto}
 .hero2 .stage{position:relative;display:flex;justify-content:center;padding-bottom:clamp(64px,9vw,128px)}
 .hero2 .bgword{position:absolute;left:0;right:0;bottom:0;height:1.32em;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:400;font-size:clamp(56px,11.5vw,164px);letter-spacing:.05em;white-space:nowrap;text-transform:uppercase;color:rgba(134,102,63,.13);-webkit-text-stroke:1px rgba(134,102,63,.38);pointer-events:none;user-select:none}
 .hero2 .bcaret{display:inline-block;width:5px;height:.7em;background:var(--gold);margin-left:16px;flex:none;animation:blink 1.05s steps(1) infinite}
 .hero2 .heromark{position:relative;z-index:1;width:min(290px,60vw);height:auto;display:block;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .05s both,drift 6s ease-in-out 1.4s infinite alternate}
-.hero2 .name{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,68px);line-height:1.05;color:var(--ink);margin-top:30px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .3s both}
+.hero2 .name{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4.6vw,44px);line-height:1.05;color:var(--ink);margin-top:24px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .3s both}
 .hero2 .name em{color:var(--gold)}
-.hero2 .kicker{margin-top:14px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .4s both}
-.hero2 h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,8.6vw,112px);line-height:1.02;margin-top:28px;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .5s both}
+.hero2 .kicker{margin-top:12px;animation:riseIn .9s cubic-bezier(.2,.7,.2,1) .4s both}
+.hero2 h1{font-family:var(--serif);font-weight:400;font-size:clamp(50px,8.6vw,112px);line-height:1.02;margin-top:22px;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .5s both}
 .hero2 h1 em{color:var(--gold)}
 .hero2 p{font-size:clamp(17px,2.3vw,22px);line-height:1.55;color:var(--body);max-width:660px;margin:24px auto 0;text-wrap:balance;animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .62s both}
 .hero2 .cta{animation:riseIn 1s cubic-bezier(.2,.7,.2,1) .74s both}
@@ -261,7 +261,7 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 .hero2 .socials a:hover{color:var(--goldd)}
 .hero2 .socials svg{width:21px;height:21px;display:block}
 @media (max-width:640px){
-  .hero2{padding:116px 20px 0}
+  .hero2{padding:96px 20px 0}
   .hero2 .stage{padding-bottom:54px}
   .hero2 .heromark{width:min(150px,42vw)}
   .hero2 .base{margin-top:46px}
