@@ -397,15 +397,18 @@ footer .giant{font-family:var(--display);font-size:clamp(50px,11vw,164px);line-h
 @media (max-width:640px){.sticker{width:84px;height:84px;right:0}}
 
 /* --- Mobile refinement (2026-12-09, after his phone screenshot): uncrowd the hero, scale the billboard type to the screen --- */
+/* --- Declutter pass (2026-12-10, his words: too cluttered, not modern): one name (header), one booking signal, mark as mark not billboard, type carries the hero --- */
 @media (max-width:640px){
-  .hero2 h1{font-size:clamp(35px,10.6vw,50px);letter-spacing:.01em;margin-top:18px}
-  .hero2 .bgword{font-size:clamp(32px,9vw,54px);letter-spacing:.03em}
+  .hero2{padding:84px 22px 0}
+  .hero2 .stage{padding-bottom:40px}
+  .hero2 .heromark{width:min(96px,26vw)}
+  .sticker{display:none}
+  .hero2 h1{font-size:clamp(30px,9.2vw,44px);letter-spacing:.01em;margin-top:16px;line-height:1.08}
+  .hero2 .bgword{font-size:clamp(34px,9.6vw,56px);letter-spacing:.03em}
   .hero2 .kicker::after{display:none}
-  .hero2 .kicker{margin-top:10px}
-  .hero2 .cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+  .hero2 .kicker{margin-top:6px}
+  .hero2 p{margin-top:18px}
+  .hero2 .cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:30px}
   .hero2 .cta .btn{text-align:center}
-  .hero2 .stage{padding-bottom:44px}
-  .hero2 .name{margin-top:20px}
-  .sticker{top:-4px}
   footer .giant{font-size:12.6vw;letter-spacing:.03em}
 }
