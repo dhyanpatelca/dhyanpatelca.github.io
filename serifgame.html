@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0C">
+<title>I Shot the Serif | Type Recognition by Dhyan Patel</title>
+<meta name="description" content="Play Dhyan Patel&#x27;s own I Shot the Serif: thirty seconds, drifting letters, tap the serifs and spare the sans.">
+<link rel="canonical" href="https://dhyanpatelca.github.io/serifgame.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhyanpatelca.github.io/serifgame.html">
+<meta property="og:site_name" content="Dhyan Patel">
+<meta property="og:title" content="I Shot the Serif | Type Recognition by Dhyan Patel">
+<meta property="og:description" content="Play Dhyan Patel&#x27;s own I Shot the Serif: thirty seconds, drifting letters, tap the serifs and spare the sans.">
+<meta property="og:image" content="https://dhyanpatelca.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I Shot the Serif | Type Recognition by Dhyan Patel">
+<meta name="twitter:description" content="Play Dhyan Patel&#x27;s own I Shot the Serif: thirty seconds, drifting letters, tap the serifs and spare the sans.">
+<meta name="twitter:image" content="https://dhyanpatelca.github.io/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dhyan Patel","jobTitle":"Photographer and Graphic Designer","url":"https://dhyanpatelca.github.io/","email":"mailto:dhyanpatel.frames@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kitchener","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/dhyanpatel.frames","https://www.instagram.com/dhyanpatel.ca","https://www.facebook.com/profile.php?id=61597044907705","https://www.youtube.com/@dhyanpatel.frames","https://www.linkedin.com/in/-dhyanpatel","https://github.com/dhyanpatelca"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Prata&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261209n">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
+  <nav class="topnav"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="playground.html" class=on>Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a></nav>
+  <div class="hactions">
+    <div class="menu">
+      <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+      <nav class="panel" id="menupanel"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="playground.html" class=on>Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    </div>
+  </div>
+</header>
+
+<div class="pagehero">
+  <div class="kicker">Playground · Game 04 · Type Recognition</div>
+  <h1>I Shot the Serif<em>.</em></h1>
+  <p>Thirty seconds. Letters drift across the stage in serif and sans dress. Tap the serifs for points, and leave every sans standing: three wrong taps end the round.</p>
+</div>
+<div class="wrap">
+  
+<style>
+.gstage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;margin:10px 0 6px}
+.ghud{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;margin-bottom:18px}
+.ghud .stat{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--body)}
+.ghud .stat b{color:var(--goldd);font-size:16px;letter-spacing:.05em}
+.gbtn{display:inline-block;background:var(--gold);color:#0C0C0C;border:none;border-radius:999px;padding:12px 26px;font:600 15px var(--sans);cursor:pointer}
+.gbtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.gbtn:active{transform:scale(.97)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.swatch{height:110px;border-radius:14px;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch.right{border-color:#4caf7d;box-shadow:0 0 0 3px #4caf7d inset}
+.swatch.wrong{border-color:#c0392b;box-shadow:0 0 0 3px #c0392b inset}
+.hexcode{font-family:var(--mono);font-size:clamp(34px,7vw,54px);letter-spacing:.08em;text-align:center;padding:26px 0 6px}
+.gmsg{text-align:center;min-height:26px;font-size:16px;color:var(--body)}
+.oprow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+svg text{user-select:none}
+.letter{position:absolute;font-size:54px;cursor:pointer;line-height:1;padding:6px 10px;color:var(--ink)}
+.serifF{font-family:var(--serif),Georgia,serif}
+.sansF{font-family:var(--sans),Arial,sans-serif}
+#serifStage{position:relative;height:340px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.handle{fill:var(--gold);stroke:#0C0C0C;stroke-width:2;cursor:grab}
+</style>
+
+  <div class="gstage rv" style="padding:0;border:none;background:transparent">
+    <div class="ghud" style="padding:4px 4px 0">
+      <span class="stat">Time <b id="sfTime">30</b></span>
+      <span class="stat">Shot <b id="sfScore">0</b></span>
+      <span class="stat">Strikes <b id="sfStrikes">0 of 3</b></span>
+    </div>
+    <div id="serifStage"></div>
+    <div class="gmsg" id="sfMsg" style="margin-top:12px">Press start, then tap serifs only.</div>
+    <div class="oprow"><button class="gbtn" id="sfStart">Start the round</button></div>
+  </div>
+  <div class="blurb rv">
+    <div class="rule"></div>
+    <p>A serif is the small foot at the end of a stroke; a sans does without. Our own build, inspired by I Shot the Serif from <a href="https://www.tothepoint.co.uk/us/fun" target="_blank" rel="noopener">To The Point</a>. Part of the <a href="games.html">Design Games</a> shelf.</p>
+  </div>
+  <div class="pager"><a href="shapegame.html">← The Shape Game</a><a href="games.html">Design Games →</a></div>
+</div>
+<footer>
+  <div class="in">
+    <div>
+      <img src="mark-fade-ivory.png" alt="Eclipse DP monogram">
+      <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN</div>
+    </div>
+    <div class="fn"><div class="fh">Explore</div>
+      <a href="photography.html">Photography</a><a href="playground.html">Creative Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a>
+    </div>
+    <div class="fn"><div class="fh">Connect</div>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener">@dhyanpatel.frames</a>
+      <a href="https://www.instagram.com/dhyanpatel.ca/" target="_blank" rel="noopener">@dhyanpatel.ca</a>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">DHYAN PATEL</div>
+  <div class="base"><span>LIGHT LEAVES AN IMPRESSION</span><span>KITCHENER WATERLOO · CANADA</span></div>
+  <div class="copy">© 2026 Dhyan Patel. All rights reserved. Every photograph, design and illustration shown here is original work by Dhyan Patel. Nothing on this site may be copied, reproduced, stored or used in any form without prior written permission.</div>
+</footer>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="sub" id="lbsub"></div>
+</div>
+<script src="site.js?v=20261209n"></script>
+</body>
+</html>
+
+<script>
+(function(){
+  var stage=document.getElementById('serifStage'), msg=document.getElementById('sfMsg'),
+      tEl=document.getElementById('sfTime'), sEl=document.getElementById('sfScore'),
+      xEl=document.getElementById('sfStrikes'), startBtn=document.getElementById('sfStart');
+  var LETTERS='ABCDEFGHJKMNPRSTWXYgkmpqrw';
+  var running=false, time=30, score=0, strikes=0, spawnTimer=null, clockTimer=null;
+  function spawn(){
+    if(!running) return;
+    var s=document.createElement('span');
+    var isSerif=Math.random()<0.5;
+    s.className='letter '+(isSerif?'serifF':'sansF');
+    s.textContent=LETTERS[Math.floor(Math.random()*LETTERS.length)];
+    s.dataset.serif=isSerif?'1':'0';
+    s.style.top=(Math.random()*260)+'px';
+    s.style.left='-70px';
+    stage.appendChild(s);
+    var x=-70, speed=1.1+Math.random()*1.6;
+    var drift=setInterval(function(){
+      if(!running){ clearInterval(drift); return; }
+      x+=speed; s.style.left=x+'px';
+      if(x>stage.offsetWidth+80){ clearInterval(drift); s.remove(); }
+    },16);
+    s.dataset.drift=drift;
+    s.addEventListener('pointerdown', function(){
+      if(!running) return;
+      clearInterval(+s.dataset.drift); s.remove();
+      if(s.dataset.serif==='1'){ score++; sEl.textContent=score; }
+      else { strikes++; xEl.textContent=strikes+' of 3'; if(strikes>=3) end('Three sans down. Round over.'); }
+    });
+  }
+  function end(reason){
+    running=false; clearInterval(spawnTimer); clearInterval(clockTimer);
+    msg.textContent=reason+' You shot '+score+' serif'+(score===1?'':'s')+'. '+(score>=14?'Type classification: reflex level.':score>=8?'Sharp eyes. The feet are giving them away.':'Good hunting. Watch for the little feet on the strokes.');
+    startBtn.textContent='Play again'; startBtn.style.display='inline-block';
+  }
+  startBtn.onclick=function(){
+    stage.innerHTML=''; time=30; score=0; strikes=0;
+    tEl.textContent=time; sEl.textContent=0; xEl.textContent='0 of 3';
+    running=true; startBtn.style.display='none';
+    msg.textContent='Serifs only. Mind the sans.';
+    spawnTimer=setInterval(spawn, 850); spawn();
+    clockTimer=setInterval(function(){ time--; tEl.textContent=time; if(time<=0) end('Time.'); },1000);
+  };
+})();
+</script>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7F4EE">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0C">
+<title>Hex Test | A Colour Values Game by Dhyan Patel</title>
+<meta name="description" content="Play Dhyan Patel&#x27;s own Hex Test: read the hex code, pick the colour it describes, ten rounds of increasing difficulty.">
+<link rel="canonical" href="https://dhyanpatelca.github.io/hexgame.html">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dhyanpatelca.github.io/hexgame.html">
+<meta property="og:site_name" content="Dhyan Patel">
+<meta property="og:title" content="Hex Test | A Colour Values Game by Dhyan Patel">
+<meta property="og:description" content="Play Dhyan Patel&#x27;s own Hex Test: read the hex code, pick the colour it describes, ten rounds of increasing difficulty.">
+<meta property="og:image" content="https://dhyanpatelca.github.io/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hex Test | A Colour Values Game by Dhyan Patel">
+<meta name="twitter:description" content="Play Dhyan Patel&#x27;s own Hex Test: read the hex code, pick the colour it describes, ten rounds of increasing difficulty.">
+<meta name="twitter:image" content="https://dhyanpatelca.github.io/og-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dhyan Patel","jobTitle":"Photographer and Graphic Designer","url":"https://dhyanpatelca.github.io/","email":"mailto:dhyanpatel.frames@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Kitchener","addressRegion":"ON","addressCountry":"CA"},"sameAs":["https://www.instagram.com/dhyanpatel.frames","https://www.instagram.com/dhyanpatel.ca","https://www.facebook.com/profile.php?id=61597044907705","https://www.youtube.com/@dhyanpatel.frames","https://www.linkedin.com/in/-dhyanpatel","https://github.com/dhyanpatelca"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Prata&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261209n">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="eclipse-header-v2.png" alt="Eclipse DP monogram"><b>DHYAN PATEL</b></a>
+  <nav class="topnav"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="playground.html" class=on>Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a></nav>
+  <div class="hactions">
+    <div class="menu">
+      <button class="menubtn" id="menubtn" aria-expanded="false" aria-haspopup="true">Menu<span class="chev"></span></button>
+      <nav class="panel" id="menupanel"><a href="index.html">Home</a><a href="photography.html">Photography</a><a href="playground.html" class=on>Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+    </div>
+  </div>
+</header>
+
+<div class="pagehero">
+  <div class="kicker">Playground · Game 01 · Colour</div>
+  <h1>Hex Test<em>.</em></h1>
+  <p>Ten rounds. A hex code appears, four colours answer, and only one of them is the code made visible. Later rounds cheat closer, so trust the numbers, not the vibes.</p>
+</div>
+<div class="wrap">
+  
+<style>
+.gstage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;margin:10px 0 6px}
+.ghud{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:baseline;margin-bottom:18px}
+.ghud .stat{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--body)}
+.ghud .stat b{color:var(--goldd);font-size:16px;letter-spacing:.05em}
+.gbtn{display:inline-block;background:var(--gold);color:#0C0C0C;border:none;border-radius:999px;padding:12px 26px;font:600 15px var(--sans);cursor:pointer}
+.gbtn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.gbtn:active{transform:scale(.97)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.swatch{height:110px;border-radius:14px;border:2px solid var(--line);cursor:pointer;padding:0}
+.swatch.right{border-color:#4caf7d;box-shadow:0 0 0 3px #4caf7d inset}
+.swatch.wrong{border-color:#c0392b;box-shadow:0 0 0 3px #c0392b inset}
+.hexcode{font-family:var(--mono);font-size:clamp(34px,7vw,54px);letter-spacing:.08em;text-align:center;padding:26px 0 6px}
+.gmsg{text-align:center;min-height:26px;font-size:16px;color:var(--body)}
+.oprow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+svg text{user-select:none}
+.letter{position:absolute;font-size:54px;cursor:pointer;line-height:1;padding:6px 10px;color:var(--ink)}
+.serifF{font-family:var(--serif),Georgia,serif}
+.sansF{font-family:var(--sans),Arial,sans-serif}
+#serifStage{position:relative;height:340px;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.handle{fill:var(--gold);stroke:#0C0C0C;stroke-width:2;cursor:grab}
+</style>
+
+  <div class="gstage rv">
+    <div class="ghud">
+      <span class="stat">Round <b id="hxRound">1 of 10</b></span>
+      <span class="stat">Score <b id="hxScore">0</b></span>
+      <span class="stat">Streak <b id="hxStreak">0</b></span>
+    </div>
+    <div class="hexcode" id="hxCode">#000000</div>
+    <div class="gmsg" id="hxMsg">Which colour is this code?</div>
+    <div class="swatches" id="hxSwatches"></div>
+    <div class="oprow"><button class="gbtn" id="hxNext" style="display:none">Next round</button>
+    <button class="gbtn ghost" id="hxRestart" style="display:none">Play again</button></div>
+  </div>
+  <div class="blurb rv">
+    <div class="rule"></div>
+    <p>Our own build, inspired by the Hex Test from <a href="https://www.madebyshape.co.uk/hex-test" target="_blank" rel="noopener">Made by Shape</a>. Part of the <a href="games.html">Design Games</a> shelf in the <a href="playground.html">Creative Playground</a>.</p>
+  </div>
+  <div class="pager"><a href="games.html">← Design Games</a><a href="booleangame.html">The Boolean Game →</a></div>
+</div>
+<footer>
+  <div class="in">
+    <div>
+      <img src="mark-fade-ivory.png" alt="Eclipse DP monogram">
+      <div style="font-family:var(--serif);font-size:20px;color:var(--paper)">Light leaves an impression</div>
+      <div style="font-family:var(--mono);font-size:11px;letter-spacing:.3em;margin-top:8px">PHOTOGRAPHY • DESIGN</div>
+    </div>
+    <div class="fn"><div class="fh">Explore</div>
+      <a href="photography.html">Photography</a><a href="playground.html">Creative Playground</a><a href="design.html">Design</a><a href="illustration.html">Illustration</a><a href="services.html">Services</a>
+    </div>
+    <div class="fn"><div class="fh">Connect</div>
+      <a href="about.html">About</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/dhyanpatel.frames/" target="_blank" rel="noopener">@dhyanpatel.frames</a>
+      <a href="https://www.instagram.com/dhyanpatel.ca/" target="_blank" rel="noopener">@dhyanpatel.ca</a>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true">DHYAN PATEL</div>
+  <div class="base"><span>LIGHT LEAVES AN IMPRESSION</span><span>KITCHENER WATERLOO · CANADA</span></div>
+  <div class="copy">© 2026 Dhyan Patel. All rights reserved. Every photograph, design and illustration shown here is original work by Dhyan Patel. Nothing on this site may be copied, reproduced, stored or used in any form without prior written permission.</div>
+</footer>
+<div class="lb" id="lb">
+  <button class="x" id="lbx" aria-label="Close">×</button>
+  <img id="lbimg" src="" alt="">
+  <div class="cap" id="lbcap"></div>
+  <div class="sub" id="lbsub"></div>
+</div>
+<script src="site.js?v=20261209n"></script>
+</body>
+</html>
+
+<script>
+(function(){
+  var round=0, score=0, streak=0, answer=null, locked=false;
+  var codeEl=document.getElementById('hxCode'), msgEl=document.getElementById('hxMsg'),
+      swEl=document.getElementById('hxSwatches'), rEl=document.getElementById('hxRound'),
+      sEl=document.getElementById('hxScore'), stEl=document.getElementById('hxStreak'),
+      nextBtn=document.getElementById('hxNext'), reBtn=document.getElementById('hxRestart');
+  function rnd(n){return Math.floor(Math.random()*n);}
+  function clamp(v){return Math.max(0,Math.min(255,v));}
+  function hex(c){return '#'+c.map(function(v){return clamp(v).toString(16).padStart(2,'0');}).join('').toUpperCase();}
+  function deal(){
+    locked=false; nextBtn.style.display='none';
+    round++; rEl.textContent=round+' of 10';
+    var base=[rnd(256),rnd(256),rnd(256)];
+    answer=hex(base);
+    var spread = round<=3 ? 90 : (round<=7 ? 45 : 22);
+    var opts=[base];
+    while(opts.length<4){
+      var d=base.map(function(v){return v+(rnd(spread*2+1)-spread);});
+      if(hex(d)!==answer && !opts.some(function(o){return hex(o)===hex(d);})) opts.push(d);
+    }
+    opts.sort(function(){return Math.random()-.5;});
+    codeEl.textContent=answer; msgEl.textContent='Which colour is this code?';
+    swEl.innerHTML='';
+    opts.forEach(function(o){
+      var b=document.createElement('button'); b.className='swatch';
+      b.style.background=hex(o); b.setAttribute('aria-label',hex(o));
+      b.onclick=function(){pick(b,hex(o));}; swEl.appendChild(b);
+    });
+  }
+  function pick(btn,val){
+    if(locked) return; locked=true;
+    var kids=swEl.children;
+    for(var i=0;i<kids.length;i++){ if(kids[i].style.background && rgbToHex(kids[i].style.background)===answer) kids[i].classList.add('right'); }
+    if(val===answer){ score+=100+streak*10; streak++; msgEl.textContent='Correct. That is exactly the colour.'; }
+    else { btn.classList.add('wrong'); streak=0; msgEl.textContent='Not that one. The lit swatch is '+answer+'.'; }
+    sEl.textContent=score; stEl.textContent=streak;
+    if(round>=10){ msgEl.textContent+=' Final score: '+score+'. '+(score>=900?'Your eye reads code like words.':score>=600?'Sharp. A few more rounds and it is instinct.':'Good start. The numbers get friendlier with practice.'); reBtn.style.display='inline-block'; }
+    else nextBtn.style.display='inline-block';
+  }
+  function rgbToHex(rgb){
+    var m=rgb.match(/\d+/g); if(!m) return rgb;
+    return '#'+m.slice(0,3).map(function(v){return (+v).toString(16).padStart(2,'0');}).join('').toUpperCase();
+  }
+  nextBtn.onclick=deal;
+  reBtn.onclick=function(){round=0;score=0;streak=0;sEl.textContent=0;stEl.textContent=0;reBtn.style.display='none';deal();};
+  deal();
+})();
+</script>
