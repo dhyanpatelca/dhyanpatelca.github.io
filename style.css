@@ -412,3 +412,43 @@ footer .giant{font-family:var(--display);font-size:clamp(50px,11vw,164px);line-h
   .hero2 .cta .btn{text-align:center}
   footer .giant{font-size:12.6vw;letter-spacing:.03em}
 }
+
+/* --- Motion language (2026-12-10, from the approved blurred-scene variants): warm blurred glow, backdrop word drift, masked headline lines, kicker rule draw, dot reveal. Restraint holds: no new hero elements, motion only. --- */
+.hero2{position:relative;overflow:hidden}
+.hero2::before{content:"";position:absolute;left:50%;top:-6%;width:min(920px,130vw);aspect-ratio:1.5;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(166,129,82,.20),rgba(166,129,82,.08) 55%,transparent 72%);pointer-events:none;z-index:0;animation:glowDrift 18s ease-in-out infinite alternate}
+@keyframes glowDrift{from{transform:translateX(-54%) translateY(0) scale(1)}to{transform:translateX(-46%) translateY(26px) scale(1.07)}}
+.hero2>*{position:relative;z-index:1}
+@media (prefers-color-scheme: dark){
+  .hero2::before{background:radial-gradient(closest-side,rgba(166,129,82,.26),rgba(166,129,82,.10) 55%,transparent 72%)}
+}
+.hero2 .bgword{animation:wordDrift 16s ease-in-out infinite alternate}
+@keyframes wordDrift{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+.hero2 h1{animation:none}
+.hero2 h1 .line{display:block;overflow:hidden;padding:.14em 0;margin:-.14em 0}
+.hero2 h1 .line>span{display:block;transform:translateY(112%);animation:lineUp 1.05s cubic-bezier(.2,.7,.2,1) both}
+.hero2 h1 .line:nth-child(1)>span{animation-delay:.42s}
+.hero2 h1 .line:nth-child(2)>span{animation-delay:.56s}
+@keyframes lineUp{to{transform:none}}
+.kicker::after{transform-origin:left center}
+.hero2 .kicker::after,.pagehero .kicker::after{transform:scaleX(0);animation:ruleDraw .9s cubic-bezier(.2,.7,.2,1) .95s both}
+.rv .kicker::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1) .25s}
+.rv.in .kicker::after{transform:scaleX(1)}
+@keyframes ruleDraw{to{transform:scaleX(1)}}
+.tile::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(247,244,238,.55) 1.6px,transparent 1.7px);background-size:15px 15px;clip-path:circle(0% at 86% 12%);transition:clip-path .85s cubic-bezier(.2,.7,.2,1)}
+.tile:hover::after,.tile:focus-visible::after{clip-path:circle(46% at 86% 12%)}
+.tile .lab{z-index:2}
+footer .giant{transition:opacity 1.2s ease,letter-spacing 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+footer{overflow:hidden}
+footer .giant.rv{opacity:0;transform:translateY(22px);letter-spacing:.11em}
+footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
+@media (max-width:640px){
+  .hero2::before{top:-2%;width:150vw}
+  footer .giant.rv.in{letter-spacing:.03em}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero2::before,.hero2 .bgword{animation:none}
+  .hero2 h1 .line>span{transform:none;animation:none}
+  .hero2 .kicker::after,.pagehero .kicker::after,.rv .kicker::after{transform:scaleX(1);animation:none;transition:none}
+  .tile::after{display:none}
+  footer .giant.rv{opacity:.13;transform:none;letter-spacing:.05em}
+}

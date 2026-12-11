@@ -15,6 +15,11 @@ if(lb){
 const hd=document.querySelector('header');
 const onScroll=()=>hd.classList.toggle('scrolled',window.scrollY>10);
 window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.secttl,.band .in,.card,footer .giant').forEach(el=>{
+    if(!el.classList.contains('rv')&&el.getBoundingClientRect().top>window.innerHeight*.92)el.classList.add('rv');
+  });
+}
 const stagger=new Map();
 document.querySelectorAll('.rv').forEach(el=>{
   const p=el.parentElement,i=stagger.get(p)||0;
