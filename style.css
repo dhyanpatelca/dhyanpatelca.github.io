@@ -377,7 +377,7 @@ header .panel a.on::after{content:"";width:7px;height:7px;border-radius:50%;back
 
 /* --- Sprint paper style (2026-12-09): billboard headlines, pill buttons, flat paper cards, sticker, swoosh, giant footer word --- */
 .btn{border-radius:999px}
-.btn::after{content:"92";margin-left:9px;font-weight:600}
+.btn::after{content:"→";margin-left:9px;font-weight:600}
 .card{border-radius:16px;box-shadow:none}
 .tile{border-radius:16px}
 .plate .frame{border-radius:14px}
