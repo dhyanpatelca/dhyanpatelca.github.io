@@ -331,7 +331,7 @@ if(ftEl){
     'Instrument Serif':{fam:"'Instrument Serif',Georgia,serif",cls:'Serif · Editorial voice',grp:'Serif'},
     'Bodoni Moda':{fam:"'Bodoni Moda',Georgia,serif",cls:'Serif · High contrast Didone',grp:'Serif'},
     'Fraunces':{fam:"'Fraunces',Georgia,serif",cls:'Serif · Soft old style',grp:'Serif'},
-    'Inter':{fam:"'Inter',Helvetica,Arial,sans-serif",cls:'Sans · Neutral workhorse',grp:'Sans'},
+    'Inter':{fam:"'Inter',Helvetica,Arial,sans-serif",cls:'Sans · Body text',grp:'Sans'},
     'Bricolage Grotesque':{fam:"'Bricolage Grotesque',Helvetica,sans-serif",cls:'Sans · Expressive grotesque',grp:'Sans'},
     'Space Grotesk':{fam:"'Space Grotesk',Helvetica,sans-serif",cls:'Sans · Technical grotesque',grp:'Sans'},
     'Anton':{fam:"'Anton',Impact,sans-serif",cls:'Display · Condensed impact',grp:'Display'},
