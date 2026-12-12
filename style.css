@@ -481,6 +481,13 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
 .marquee .track span em{color:#A68152;font-style:normal}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.marquee .track{animation:none}.scrub .w{opacity:1}.plate .frame{clip-path:none}.kicker::after{display:none}}
+
+/* Services process (2026-12-12, structure from else.biz review, Eclipse DP language) */
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0 8px}
+.step{border:1px solid var(--line,#d8d2c4);border-radius:16px;padding:22px}
+.step .n{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:#A68152}
+.step h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 8px}
+.step p{margin:0;line-height:1.55}
 /* Principles and timeline (2026-12-12, structure borrowed from Best Framer template, Eclipse DP form) */
 .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:24px 0 8px}
 .principle{border:1px solid var(--line,#d8d2c4);border-radius:16px;padding:22px}
