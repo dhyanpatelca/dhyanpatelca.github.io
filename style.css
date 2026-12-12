@@ -450,3 +450,19 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
   .tile::after{display:none}
   footer .giant.rv{opacity:.13;transform:none;letter-spacing:.05em}
 }
+
+/* --- Play-once hero (2026-12-12, approved prototype): light sweep crosses once, monogram lands, then kicker, headline, copy, buttons and base rise in order. Holds on the final frame, no loop. --- */
+.hero2::before{left:-32vmax;top:2%;width:38vmax;aspect-ratio:1;transform:none;background:radial-gradient(circle,rgba(166,129,82,.50) 0%,rgba(166,129,82,.16) 45%,transparent 70%);filter:blur(6px);animation:sweepCross 2.4s cubic-bezier(.22,.61,.21,1) .25s 1 forwards}
+@keyframes sweepCross{0%{transform:translate(0,5vh) scale(.82);opacity:0}14%{opacity:1}72%{transform:translate(72vw,-2vh) scale(1);opacity:1}100%{transform:translate(78vw,-3vh) scale(1.05);opacity:.8}}
+.hero2 .heromark{animation:riseIn 1s cubic-bezier(.22,.61,.21,1) 2.15s both}
+.hero2 .kicker{animation:riseIn .9s cubic-bezier(.22,.61,.21,1) 2.55s both}
+.hero2 h1 .line:nth-child(1)>span{animation-delay:2.7s}
+.hero2 h1 .line:nth-child(2)>span{animation-delay:2.85s}
+.hero2 p{animation:riseIn .95s cubic-bezier(.22,.61,.21,1) 3.05s both}
+.hero2 .cta{animation:riseIn .95s cubic-bezier(.22,.61,.21,1) 3.2s both}
+.hero2 .base{animation:riseIn .95s ease 3.4s both}
+.hero2 .bgword{animation:riseIn 1.2s ease 2.3s both}
+@media (prefers-reduced-motion: reduce){
+  .hero2::before{animation:none;left:auto;right:2vw;opacity:.8}
+  .hero2 .heromark,.hero2 .kicker,.hero2 p,.hero2 .cta,.hero2 .base,.hero2 .bgword{animation:none}
+}
