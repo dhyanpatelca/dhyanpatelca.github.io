@@ -466,6 +466,19 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
   .hero2::before{animation:none;left:auto;right:2vw;opacity:.8}
   .hero2 .heromark,.hero2 .kicker,.hero2 p,.hero2 .cta,.hero2 .base,.hero2 .bgword{animation:none}
 }
+
+/* Principles and timeline (2026-12-12, structure borrowed from Best Framer template, Eclipse DP form) */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0 8px}
+.principle{border:1px solid var(--line,#d8d2c4);border-radius:16px;padding:22px}
+.principle .n{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:#A68152}
+.principle h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 8px}
+.principle p{margin:0;line-height:1.55}
+.timeline{list-style:none;margin:24px 0 8px;padding:0}
+.timeline li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line,#d8d2c4)}
+.timeline .y{font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:#A68152;padding-top:4px}
+.timeline h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:0 0 6px}
+.timeline p{margin:0;line-height:1.55}
+@media(max-width:640px){.timeline li{grid-template-columns:1fr;gap:6px}}
 /* --- Dark mode desktop nav fix (2026-12-12, caught in QA renders): nav links were near-invisible on Midnight --- */
 @media (prefers-color-scheme: dark){
   nav a{color:#b9b3a4}
