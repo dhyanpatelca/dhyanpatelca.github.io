@@ -472,3 +472,33 @@ if(dlEl){
   if(dlRs)dlRs.addEventListener('click',()=>{$('dl-img').src='toronto-skyline-sunset.jpg'; dlRs.style.display='none';});
   render();
 }
+/* CRFTD-inspired scrubbed statement text and image parallax */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.scrub p').forEach(p=>{
+    p.innerHTML=p.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ');
+  });
+  const scrubs=[...document.querySelectorAll('.scrub')];
+  const imgs=[...document.querySelectorAll('.plate .frame img')];
+  let ticking=false;
+  function frame(){
+    const vh=window.innerHeight;
+    scrubs.forEach(el=>{
+      const r=el.getBoundingClientRect();
+      const p=Math.min(1,Math.max(0,(vh-r.top)/(r.height+vh*.55)));
+      const ws=el.querySelectorAll('.w'),n=ws.length;
+      ws.forEach((w,i)=>{w.style.opacity=String(Math.min(1,Math.max(.16,p*n*1.15-i)))});
+    });
+    imgs.forEach(img=>{
+      const r=img.parentElement.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)return;
+      const p=(r.top+r.height/2-vh/2)/vh;
+      img.style.transform='translateY('+(-p*22)+'px)';
+    });
+    ticking=false;
+  }
+  function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  frame();
+})();

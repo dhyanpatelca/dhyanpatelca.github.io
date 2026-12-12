@@ -467,8 +467,22 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
   .hero2 .heromark,.hero2 .kicker,.hero2 p,.hero2 .cta,.hero2 .base,.hero2 .bgword{animation:none}
 }
 
+
+/* CRFTD-inspired scroll system (2026-12-12, techniques reimplemented in Eclipse DP form) */
+.kicker{position:relative;display:inline-block}
+.kicker::after{content:"";position:absolute;inset:-3px -8px;background:#A68152;opacity:.22;transform:scaleX(0);transform-origin:left;transition:transform .6s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.rv.in .kicker::after,.secttl.in .kicker::after{transform:scaleX(1)}
+.scrub .w{opacity:.16;transition:opacity .15s linear}
+.plate .frame{overflow:hidden;clip-path:inset(8% 8% 8% 8% round 18px);transition:clip-path .9s cubic-bezier(.22,1,.36,1)}
+.plate.in .frame{clip-path:inset(0 0 0 0 round 18px)}
+.plate .frame img{height:118%;object-fit:cover;will-change:transform}
+.marquee{overflow:hidden;background:#0C0C0C;color:#F7F4EE;padding:26px 0;margin:70px 0 0;clip-path:polygon(0 12px,4% 12px,4% 0,96% 0,96% 12px,100% 12px,100% calc(100% - 12px),96% calc(100% - 12px),96% 100%,4% 100%,4% calc(100% - 12px),0 calc(100% - 12px))}
+.marquee .track{display:flex;gap:48px;width:max-content;animation:mq 26s linear infinite;font-family:var(--display);font-size:clamp(28px,4.5vw,52px);text-transform:uppercase;white-space:nowrap}
+.marquee .track span em{color:#A68152;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.marquee .track{animation:none}.scrub .w{opacity:1}.plate .frame{clip-path:none}.kicker::after{display:none}}
 /* Principles and timeline (2026-12-12, structure borrowed from Best Framer template, Eclipse DP form) */
-.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0 8px}
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:24px 0 8px}
 .principle{border:1px solid var(--line,#d8d2c4);border-radius:16px;padding:22px}
 .principle .n{font-family:var(--mono);font-size:11px;letter-spacing:.25em;color:#A68152}
 .principle h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:10px 0 8px}
