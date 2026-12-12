@@ -466,6 +466,11 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
   .hero2::before{animation:none;left:auto;right:2vw;opacity:.8}
   .hero2 .heromark,.hero2 .kicker,.hero2 p,.hero2 .cta,.hero2 .base,.hero2 .bgword{animation:none}
 }
+/* --- Dark mode desktop nav fix (2026-12-12, caught in QA renders): nav links were near-invisible on Midnight --- */
+@media (prefers-color-scheme: dark){
+  nav a{color:#b9b3a4}
+  nav a:hover,nav a.on{color:#F7F4EE}
+}
 /* --- Hero spacing fix (2026-12-12, his circled screenshot): backdrop word was clipping and crowding the mark and kicker on phones --- */
 @media (max-width:640px){
   .hero2 .stage{padding-bottom:72px}
