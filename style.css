@@ -466,3 +466,10 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
   .hero2::before{animation:none;left:auto;right:2vw;opacity:.8}
   .hero2 .heromark,.hero2 .kicker,.hero2 p,.hero2 .cta,.hero2 .base,.hero2 .bgword{animation:none}
 }
+/* --- Hero spacing fix (2026-12-12, his circled screenshot): backdrop word was clipping and crowding the mark and kicker on phones --- */
+@media (max-width:640px){
+  .hero2 .stage{padding-bottom:72px}
+  .hero2 .bgword{font-size:clamp(26px,7.4vw,40px);letter-spacing:.02em;height:1.15em}
+  .hero2 .bcaret{margin-left:8px;width:3px}
+  .hero2 .kicker{margin-top:18px}
+}
