@@ -546,3 +546,96 @@ footer .fn a{padding:4px 0;margin-bottom:5px}
   .ctl input[type=range]:focus-visible::-moz-range-thumb{border-color:var(--gold);box-shadow:0 0 0 5px rgba(166,129,82,.32)}
   .upbtn:focus-within{outline-color:var(--gold)}
 }
+
+/* --- Attract Tier 1 (2026-12-15): proof in the first screen, offer moved up, backdrop word fitted, Services door + FAQ --- */
+.hero2{padding-top:96px}
+.hero2 .stage{padding-bottom:clamp(28px,4vw,48px)}
+.hero2 .bgword{font-size:clamp(30px,8.6vw,124px);letter-spacing:.04em;padding:0 14px;box-sizing:border-box}
+.hero2 .base{margin-top:24px;padding-bottom:18px}
+.secttl.tight{padding-top:36px}
+.tiles{padding-top:16px}
+.promo{margin-top:26px}
+.needcards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:26px 0 6px}
+.needcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 28px}
+.needcard .need{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--goldd)}
+.needcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.6vw,29px);margin:12px 0 8px}
+.needcard p{color:var(--body);line-height:1.55;font-size:15.5px}
+.card.quiet{background:transparent;border-style:dashed}
+.card.quiet h3{font-size:clamp(20px,2.2vw,24px)}
+.card.quiet p{font-size:14.5px}
+.faq{padding:10px 0 6px;max-width:860px}
+.faq details{border-bottom:1px solid var(--line);padding:6px 0}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.4vw,25px);padding:16px 34px 16px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:2px;top:50%;transform:translateY(-50%);font-family:var(--sans);font-size:22px;font-weight:500;color:var(--goldd)}
+.faq details[open] summary::after{content:"–"}
+.faq summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.faq .a{color:var(--body);line-height:1.6;font-size:16px;padding:0 0 20px;max-width:700px}
+@media (max-width:980px){.needcards{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .hero2{padding-top:72px}
+  .hero2 .stage{padding-bottom:12px}
+  .hero2 .heromark{width:min(72px,22vw)}
+  .hero2 .bgword{font-size:clamp(26px,8.8vw,44px);letter-spacing:.02em}
+  .hero2 h1{margin-top:8px;font-size:clamp(28px,8.8vw,40px)}
+  .hero2 p{margin-top:10px}
+  .hero2 .cta{margin-top:18px;gap:10px}
+  .hero2 .base{margin-top:18px;padding:14px 4px 12px}
+  .tiles{padding-top:12px}
+  .secttl.tight{padding-top:24px}
+  .stories{padding-top:8px}
+  .story:first-child{padding-top:2px}
+}
+@media (prefers-color-scheme: dark){
+  .needcard{background:#141311;border-color:rgba(247,244,238,.12)}
+  .needcard p,.faq .a{color:#b9b3a4}
+  .faq details{border-bottom-color:rgba(247,244,238,.12)}
+}
+
+/* --- Attract Tier 2 (2026-12-15): case stories, proof strip, work-page story headers --- */
+.stories{padding:20px 0 4px}
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
+.story:first-child{padding-top:8px}
+.story .simg{border-radius:16px;overflow:hidden;background:var(--ink)}
+.story .simg img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/3}
+.story .simg video{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:4/5}
+.story .simg.vid{max-width:440px;width:100%;justify-self:center}
+.story .meta{font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--goldd)}
+.story h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.6vw,42px);line-height:1.06;margin:14px 0 18px;text-transform:uppercase;letter-spacing:.015em}
+.story .beat{margin-top:14px}
+.story .beat .bl{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--goldd)}
+.story .beat p{color:var(--body);line-height:1.6;font-size:16px;margin-top:5px;max-width:560px}
+.story .num{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);color:var(--ink);margin-top:20px}
+.story .num b{color:var(--goldd);font-weight:400}
+.story .chain{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px}
+.story .chain a{font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--gold);padding:7px 0 5px;display:inline-block}
+.story .chain a.next{color:var(--goldd)}
+.proofstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:16px;margin:34px 0 6px;overflow:hidden}
+.proofstrip .cell{padding:26px 22px;text-align:center;border-right:1px solid var(--line)}
+.proofstrip .cell:last-child{border-right:none}
+.proofstrip .big{font-family:var(--display);font-weight:400;font-size:clamp(26px,3.4vw,40px);line-height:1.05}
+.proofstrip .big em{color:var(--gold)}
+.proofstrip .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--goldd);margin-top:9px;line-height:1.6}
+.storyhead{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:8px 0 4px}
+.storyhead .sh{border-left:2px solid var(--gold);padding:4px 0 4px 18px}
+.storyhead .sh .bl{font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--goldd)}
+.storyhead .sh p{color:var(--body);line-height:1.6;font-size:16px;margin-top:6px;max-width:520px}
+@media (max-width:980px){
+  .story{grid-template-columns:1fr;gap:22px}
+  .proofstrip{grid-template-columns:1fr 1fr}
+  .proofstrip .cell:nth-child(2){border-right:none}
+  .proofstrip .cell{border-bottom:1px solid var(--line)}
+  .proofstrip .cell:nth-child(3),.proofstrip .cell:nth-child(4){border-bottom:none}
+  .storyhead{grid-template-columns:1fr}
+}
+@media (prefers-color-scheme: dark){
+  .story{border-bottom-color:rgba(247,244,238,.12)}
+  .story .beat p,.storyhead .sh p{color:#b9b3a4}
+  .story .meta,.story .beat .bl,.storyhead .sh .bl,.proofstrip .lab,.needcard .need{color:var(--gold)}
+  .story .num b{color:var(--gold)}
+  .story .chain a.next{color:var(--gold)}
+  .proofstrip{border-color:rgba(247,244,238,.12)}
+  .proofstrip .cell{border-right-color:rgba(247,244,238,.12);border-bottom-color:rgba(247,244,238,.12)}
+  .story .num{color:var(--paper)}
+  .story .chain a{color:var(--paper)}
+}
