@@ -512,3 +512,37 @@ footer .giant.rv.in{opacity:.13;transform:none;letter-spacing:.05em}
   .hero2 .bcaret{margin-left:8px;width:3px}
   .hero2 .kicker{margin-top:18px}
 }
+
+/* --- WCAG contrast and focus pass (2026-12-15, first run of the new QA check):
+   small bronze text uses the deep bronze on Bone (4.8:1) and the bright
+   bronze on Midnight (5.5:1); small grey text on light grounds uses the
+   site's existing #6E6A61 (4.9:1); control borders reach 3:1; sliders and
+   photo uploads are reachable and visible by keyboard; small link targets
+   reach 24px. No new colours: every tone below already exists on the site. --- */
+.step .n,.principle .n,.timeline .y{color:var(--goldd)}
+.read .rs,.ctl .ticks,.sim .note,.expmeter .mlabels,.upnote{color:#6E6A61}
+a:focus-visible,button:focus-visible{outline-color:var(--goldd)}
+.seg button{border-color:#8E897F}
+.txtin{border-color:#8E897F}
+.ctl input[type=range]:focus-visible{outline:2px solid var(--goldd);outline-offset:4px}
+.ctl input[type=range]:focus-visible::-webkit-slider-thumb{border-color:var(--goldd);box-shadow:0 0 0 5px rgba(134,102,63,.28)}
+.ctl input[type=range]:focus-visible::-moz-range-thumb{border-color:var(--goldd);box-shadow:0 0 0 5px rgba(134,102,63,.28)}
+.upbtn{position:relative}
+.upbtn input.filein{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.upbtn:focus-within{outline:2px solid var(--goldd);outline-offset:3px}
+.hero2 .socials{gap:6px}
+.hero2 .socials a{padding:6px}
+footer .fn a{padding:4px 0;margin-bottom:5px}
+.pager a{padding:6px 2px}
+@media (prefers-color-scheme: dark){
+  .step .n,.principle .n,.timeline .y,.card .n,.chapters .n,.plate .num,.read .rl,.ctl .cl .cv,.meet .more{color:var(--gold)}
+  .pager a:hover,.chip:hover,.seg button:hover,.hero2 .socials a:hover{color:var(--gold)}
+  a:focus-visible,button:focus-visible{outline-color:var(--gold)}
+  .read .rs,.ctl .ticks,.sim .note,.expmeter .mlabels,.upnote{color:var(--grey)}
+  .seg button{border-color:var(--line)}
+  .txtin{border-color:#8E897F}
+  .ctl input[type=range]:focus-visible{outline-color:var(--gold)}
+  .ctl input[type=range]:focus-visible::-webkit-slider-thumb{border-color:var(--gold);box-shadow:0 0 0 5px rgba(166,129,82,.32)}
+  .ctl input[type=range]:focus-visible::-moz-range-thumb{border-color:var(--gold);box-shadow:0 0 0 5px rgba(166,129,82,.32)}
+  .upbtn:focus-within{outline-color:var(--gold)}
+}
