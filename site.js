@@ -502,3 +502,13 @@ if(dlEl){
   window.addEventListener('resize',onScroll);
   frame();
 })();
+
+/* Lenis smooth scroll (deployed 2026-12-15) */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!window.Lenis)return;
+  var lenis=new Lenis({lerp:0.1,anchors:true});
+  window.__lenis=lenis;
+  function raf(t){lenis.raf(t);requestAnimationFrame(raf);}
+  requestAnimationFrame(raf);
+})();

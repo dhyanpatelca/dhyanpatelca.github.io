@@ -592,6 +592,14 @@ footer .fn a{padding:4px 0;margin-bottom:5px}
   .faq details{border-bottom-color:rgba(247,244,238,.12)}
 }
 
+/* --- Hero mark/word clearance (2026-12-15, his phone screenshot): at phone width the
+   monogram sat on the backdrop word, obscuring its middle letters. The stage now
+   reserves the backdrop word's full height plus the mark's 30px rise-in travel and
+   6px clearance, so mark and word never collide for any rotating word. --- */
+@media (max-width:640px){
+  .hero2 .stage{padding-bottom:calc(clamp(26px,8.8vw,44px)*1.15 + 36px)}
+}
+
 /* --- Attract Tier 2 (2026-12-15): case stories, proof strip, work-page story headers --- */
 .stories{padding:20px 0 4px}
 .story{display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;padding:34px 0;border-bottom:1px solid var(--line)}
@@ -639,3 +647,9 @@ footer .fn a{padding:4px 0;margin-bottom:5px}
   .story .num{color:var(--paper)}
   .story .chain a{color:var(--paper)}
 }
+
+/* Lenis smooth scroll (deployed 2026-12-15): native smooth behaviour off while Lenis drives scroll */
+html.lenis{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
