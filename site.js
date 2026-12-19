@@ -291,7 +291,7 @@ if(expEl){
       b.addEventListener('click',()=>{st.ap=c[0];st.sh=c[1];st.iso=c[2];render();});
       tw.appendChild(b);
     });
-    if(!trades.length)tw.innerHTML='<span style="font-size:13px;color:var(--grey)">At the edge of the dials. No equal trade from here.</span>';
+    if(!trades.length)tw.innerHTML='<span class="muted-note" style="font-size:13px">At the edge of the dials. No equal trade from here.</span>';
     const bal=ao<=0.5;
     const M={freeze:bal&&st.sh<=2,melt:bal&&st.ap<=1,night:bal&&st.scene==='night'&&st.iso<=5&&st.sh<=4};
     let done=0;
