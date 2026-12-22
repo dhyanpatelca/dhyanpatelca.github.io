@@ -514,6 +514,43 @@ if(dlEl){
 })();
 
 
+/* Cursor hero light (2026-12-21): glow + parallax, fine pointer only, reduced-motion off.
+   ?herolight=demo parks the light for preview/screenshots. */
+(function(){
+  var hero=document.querySelector('.hero2'); if(!hero) return;
+  var glow=hero.querySelector('.heroglow'); if(!glow) return;
+  var demo=/[?&]herolight=demo/.test(location.search);
+  if(!demo){
+    if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  }
+  var tx=.5,ty=.38,cx=tx,cy=ty,raf=null,inside=false;
+  function frame(){
+    cx+=(tx-cx)*.075; cy+=(ty-cy)*.075;
+    var r=hero.getBoundingClientRect();
+    glow.style.transform='translate('+(cx*r.width)+'px,'+(cy*r.height)+'px) translate(-50%,-50%)';
+    var dx=cx-.5, dy=cy-.42;
+    hero.style.setProperty('--bgx',(-dx*16).toFixed(1)+'px');
+    hero.style.setProperty('--bgy',(-dy*8).toFixed(1)+'px');
+    hero.style.setProperty('--mkx',(dx*10).toFixed(1)+'px');
+    hero.style.setProperty('--mky',(dy*6).toFixed(1)+'px');
+    if(inside||Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001){raf=requestAnimationFrame(frame);}
+    else{raf=null;}
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+  if(demo){tx=.30;ty=.34;cx=tx;cy=ty;inside=true;hero.classList.add('lit');kick();return;}
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect();
+    tx=(e.clientX-r.left)/r.width; ty=(e.clientY-r.top)/r.height;
+    if(!inside){inside=true;cx=tx;cy=ty;hero.classList.add('lit');}
+    kick();
+  },{passive:true});
+  hero.addEventListener('pointerleave',function(){
+    inside=false;hero.classList.remove('lit');tx=.5;ty=.38;kick();
+  },{passive:true});
+})();
+
+
 /* --- Eclipse ink theme transition (staging proof, 2026-12-19) --- */
 (function(){
   var root=document.documentElement;

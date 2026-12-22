@@ -599,6 +599,23 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
 
+/* --- Cursor hero light (2026-12-21, from @srii_tech_ reference, approved by Dhyan): the hero notices you, in light not character.
+   Bronze glow follows the cursor with a soft lag; backdrop word and monogram parallax a few px against/toward it.
+   Fine-pointer hover only; touch and reduced-motion keep the current hero untouched. --- */
+.hero2 .heroglow{position:absolute;left:0;top:0;width:min(560px,90vw);aspect-ratio:1;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .9s ease;background:radial-gradient(circle,rgba(166,129,82,.22) 0%,rgba(166,129,82,.09) 42%,transparent 68%);filter:blur(10px);transform:translate(-50%,-50%);will-change:transform,opacity}
+.hero2.lit .heroglow{opacity:1}
+.hero2 .bgword{translate:var(--bgx,0px) var(--bgy,0px)}
+.hero2 .heromark{translate:var(--mkx,0px) var(--mky,0px)}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .hero2 .heroglow{background:radial-gradient(circle,rgba(166,129,82,.38) 0%,rgba(166,129,82,.16) 42%,transparent 68%)}
+}
+@media (hover:none),(pointer:coarse){
+  .hero2 .heroglow{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .hero2 .heroglow{display:none}
+  .hero2 .bgword,.hero2 .heromark{translate:none}
+}
+
 /* forced dark (manual toggle) */
 html[data-theme="dark"] body{background:#0C0C0C;color:var(--paper)}html[data-theme="dark"] header{background:rgba(12,12,12,.85);border-bottom-color:rgba(247,244,238,.09)}html[data-theme="dark"] header.scrolled{background:rgba(12,12,12,.95);box-shadow:0 12px 32px rgba(0,0,0,.5)}html[data-theme="dark"] .brand b{color:var(--paper)}html[data-theme="dark"] .hero .mark{content:url("eclipse-official-ivory-on-midnight.png")}html[data-theme="dark"] .kicker{color:var(--gold)}html[data-theme="dark"] .hero .name{color:var(--paper)}html[data-theme="dark"] .meet h2{color:var(--paper)}html[data-theme="dark"] .blurb p{color:var(--paper)}html[data-theme="dark"] .hero p,html[data-theme="dark"] .pagehero p,html[data-theme="dark"] .feature p,html[data-theme="dark"] .card p,html[data-theme="dark"] .about p{color:#b9b3a4}html[data-theme="dark"] .about p b{color:var(--paper)}html[data-theme="dark"] .avail{color:#b9b3a4}html[data-theme="dark"] .hero .values{color:#8d8a83}html[data-theme="dark"] .btn{background:var(--gold);color:#0C0C0C}html[data-theme="dark"] .btn.gold{background:var(--gold);color:#0C0C0C}html[data-theme="dark"] .btn.ghost{background:transparent;color:var(--paper);border-color:var(--paper)}html[data-theme="dark"] .tile{background:#141311}html[data-theme="dark"] .band{border-top:1px solid rgba(166,129,82,.25);border-bottom:1px solid rgba(166,129,82,.25)}html[data-theme="dark"] .card{background:#141311;border-color:rgba(247,244,238,.12)}html[data-theme="dark"] .card:hover{box-shadow:0 22px 40px rgba(0,0,0,.5)}html[data-theme="dark"] .plate .frame{background:#1a1917}html[data-theme="dark"] .plate .sub{color:#8d8a83}html[data-theme="dark"] .ig .panel{border:1px solid rgba(166,129,82,.22)}html[data-theme="dark"] .chapters li{border-bottom-color:rgba(247,244,238,.12)}html[data-theme="dark"] .pager{border-top-color:rgba(247,244,238,.12)}html[data-theme="dark"] .menubtn{border-color:var(--paper);color:var(--paper)}html[data-theme="dark"] .menubtn:hover{border-color:var(--gold);color:var(--gold)}html[data-theme="dark"] .menubtn[aria-expanded="true"]{background:var(--paper);color:#0C0C0C;border-color:var(--paper)}html[data-theme="dark"] header .panel{background:rgba(18,18,18,.97);border-color:rgba(247,244,238,.12);box-shadow:0 30px 60px rgba(0,0,0,.6)}html[data-theme="dark"] header .panel a{color:var(--paper)}html[data-theme="dark"] header .panel a:hover{background:#1e1c19;color:var(--gold)}html[data-theme="dark"] header .panel a.on{color:var(--gold)}html[data-theme="dark"] .promo{border:1px solid rgba(166,129,82,.35)}html[data-theme="dark"] footer{border-top:1px solid rgba(166,129,82,.25)}
 
@@ -617,6 +634,8 @@ html[data-theme="dark"] .reel .sub{color:#8d8a83}html[data-theme="dark"] .contac
 html[data-theme="dark"] .needcard{background:#141311;border-color:rgba(247,244,238,.12)}html[data-theme="dark"] .needcard p,html[data-theme="dark"] .faq .a{color:#b9b3a4}html[data-theme="dark"] .faq details{border-bottom-color:rgba(247,244,238,.12)}
 
 html[data-theme="dark"] .story{border-bottom-color:rgba(247,244,238,.12)}html[data-theme="dark"] .story .beat p,html[data-theme="dark"] .storyhead .sh p{color:#b9b3a4}html[data-theme="dark"] .story .meta,html[data-theme="dark"] .story .beat .bl,html[data-theme="dark"] .storyhead .sh .bl,html[data-theme="dark"] .proofstrip .lab,html[data-theme="dark"] .needcard .need{color:var(--gold)}html[data-theme="dark"] .story .num b{color:var(--gold)}html[data-theme="dark"] .story .chain a.next{color:var(--gold)}html[data-theme="dark"] .proofstrip{border-color:rgba(247,244,238,.12)}html[data-theme="dark"] .proofstrip .cell{border-right-color:rgba(247,244,238,.12);border-bottom-color:rgba(247,244,238,.12)}html[data-theme="dark"] .story .num{color:var(--paper)}html[data-theme="dark"] .story .chain a{color:var(--paper)}
+
+html[data-theme="dark"] .hero2 .heroglow{background:radial-gradient(circle,rgba(166,129,82,.38) 0%,rgba(166,129,82,.16) 42%,transparent 68%)}
 
 
 /* --- Eclipse ink theme transition (staging proof, 2026-12-19) --- */
