@@ -1,0 +1,18 @@
+# Dhyan Patel Frames
+
+> Dhyan Patel is a photographer and graphic designer in Kitchener Waterloo, Ontario, Canada. Food and product photography, brand identity and graphic design, social media content and weekly reels for local businesses. New clients begin with a first gig at no charge, under an agreement for two further projects.
+
+## Pages
+- [Home](https://dhyanpatelca.github.io/): portfolio and case stories
+- [Photography](https://dhyanpatelca.github.io/photography.html): photography archive
+- [Design](https://dhyanpatelca.github.io/design.html): graphic design archive
+- [Services](https://dhyanpatelca.github.io/services.html): services, process and FAQ
+- [About](https://dhyanpatelca.github.io/about.html): background and brand chapters
+- [Contact](https://dhyanpatelca.github.io/contact.html): booking and contact
+
+## Contact
+- Email: dhyanpatel.frames@gmail.com
+- Phone: +1 437 779 8264
+- Booking: https://cal.com/dhyanpatel/discovery-call
+- Instagram: https://www.instagram.com/dhyanpatel.frames
+- Area served: Kitchener, Waterloo, Cambridge, Greater Toronto Area
